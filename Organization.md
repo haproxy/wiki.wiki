@@ -164,7 +164,7 @@ Various people maintain packages or build recipes for various operating systems 
 | Fedora                                 | 32: 2.1<br/>33: 2.2| Ryan O'Hara <rohara@redhat.com>  | |
 | SuSE / OpenSuSE                        |                    | Marcus Rückert <darix@web.de>    | |
 | Gentoo                                 | 1.8+               | Christian Ruppert <idl0r@gentoo.org> | https://packages.gentoo.org/packages/net-proxy/haproxy |
-| Arch Linux                              | 2.2                | Johannes Löthberg <johannes@kyriasis.com>, Christian Hesse <mail@eworm.de> | |
+| Arch Linux                              | 2.2                | Johannes Löthberg <johannes@kyriasis.com>, Christian Hesse <mail@eworm.de> | https://www.archlinux.org/packages/community/x86_64/haproxy/ |
 | Alpine Linux                           | 2.2                | Natanael Copa <ncopa@alpinelinux.org> | https://pkgs.alpinelinux.org/package/edge/main/x86/haproxy |
 | OpenWRT                                | 18/06:1.8<br/>19/07:2.0<br/>master:2.2  | Christian Lachner <gladiac@gmail.com>, Thomas Heil <heil@terminal-consulting.de> | |
 | FreeBSD                                | 1.7+             | Dmitry Sivachenko <demon@FreeBSD.org> | |
