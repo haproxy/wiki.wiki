@@ -25,3 +25,12 @@ For example, the human readable name _www.haproxy.org_ resolves to the IP addres
 
   *  read /etc/resolve.conf file and to use name servers available in there
 
+# Opened issues
+
+## Bugs
+
+[Known bugs in DNS subsystem](https://github.com/haproxy/haproxy/issues?q=is%3Aissue+is%3Aopen+label%3A%22subsystem%3A+dns%22++label%3A%22type%3A+bug%22+)
+
+## Feature requests
+
+[Feature request in DNS subsystem](https://github.com/haproxy/haproxy/issues?q=is%3Aissue+is%3Aopen+label%3A%22subsystem%3A+dns%22++label%3A%22type%3A+feature%22+)
