@@ -12,3 +12,11 @@ For example, the human readable name _www.haproxy.org_ resolves to the IP addres
 
   * New `init-addr` parameter to "enforce" a server IP address at configuration parsing time (to avoid blocking, errors or latency introduced by non-asynchronous DNS resolver from the libc
   * 
+* version 1.8 introduced the following features:
+
+  * the ability to allow or prevent using the same IP multiple times in a backend
+  * the ability to use EDNS and announce a "large" payload size accepted by HAProxy
+  * support for SRV records, which can also change a server's weight and port
+
+* version 1.9 allowed HAProxy to read /etc/resolve.conf file and to use name servers available in there
+
