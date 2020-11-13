@@ -6,7 +6,10 @@ Domain Name Resolution or DNS is the naming system associating a human readable 
 For example, the human readable name _www.haproxy.org_ resolves to the IP address _51.15.8.218_ (at the time of writing this page).
 
 # History of Domain Name Resolution in HAProxy
-* Until version 1.5, HAProxy uses the libc DNS resolver at configuration parsing time only
+* Until version 1.5:
+
+  * Use the DNS resolver provided by the libc at configuration parsing time only
+
 * version 1.6:
 
   * First asynchronous resolver available at runtime and able to follow-up a server's IP address change. Main use case was for AWS ec2 instances or ELBs getting whose IP address can change over time
