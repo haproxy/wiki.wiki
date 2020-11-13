@@ -100,7 +100,7 @@ Advanced use cases
   - caching clusters with consistent hashing and small object caching
   - H2 in front of Nginx (max-reuse)
   - using priorities to speed up critical parts of a site
-  - service discovery via DNS, CLI, Lua
+  - service discovery via [DNS](https://github.com/haproxy/wiki/wiki/Domain-Name-Resolution-(DNS)), CLI, Lua
   - managing certificates at scale / let's encrypt
   - tuning for extreme loads. pitfalls.
   - accessing services inside Linux containers using namespaces
@@ -115,7 +115,7 @@ On the fly management
   - master-worker
   - agent-check
   - add-acl/del-acl
-  - DNS
+  - [DNS](https://github.com/haproxy/wiki/wiki/Domain-Name-Resolution-(DNS))
 
 Operating system specificities
   - Linux >= 3.9 : SO_REUSEPORT
