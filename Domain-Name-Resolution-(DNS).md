@@ -33,6 +33,7 @@ These third party resources provide useful information and use cases about HAPro
 
 - [Consul and HAProxy integration](https://learn.hashicorp.com/tutorials/consul/load-balancing-haproxy) (documentation from 2019)
 - [DNS for Service discovery](https://www.haproxy.com/fr/blog/dns-service-discovery-haproxy/) (blog from 2019)
+- [How to resolve AWS ALB / NLB in HAProxy](https://www.bantrain.com/how-to-resolve-aws-alb-nlb-dns-in-haproxy/) (blog from 2019)
 - [HAProxy and consul with DNS for Service Discovery](https://www.haproxy.com/fr/blog/haproxy-and-consul-with-dns-for-service-discovery/) (blog from 2018)
 
 # Opened issues
