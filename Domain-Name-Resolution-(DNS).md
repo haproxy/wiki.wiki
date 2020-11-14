@@ -28,6 +28,13 @@ For example, the human readable name _www.haproxy.org_ resolves to the IP addres
 
   *  read /etc/resolve.conf file and to use name servers available in there
 
+# Links
+These third party resources provide useful information and use cases about HAProxy and DNS:
+
+- [Consul and HAProxy integration](https://learn.hashicorp.com/tutorials/consul/load-balancing-haproxy) (documentation from 2019)
+- [DNS for Service discovery](https://www.haproxy.com/fr/blog/dns-service-discovery-haproxy/) (blog from 2019)
+- [HAProxy and consul with DNS for Service Discovery](https://www.haproxy.com/fr/blog/haproxy-and-consul-with-dns-for-service-discovery/) (blog from 2018)
+
 # Opened issues
 
 ## Bugs
