@@ -26,7 +26,11 @@ For example, the human readable name _www.haproxy.org_ resolves to the IP addres
 
 * version 1.9:
 
-  *  read /etc/resolve.conf file and to use name servers available in there
+  * read /etc/resolve.conf file and to use name servers available in there
+
+* version 2.2:
+
+  * Parse Additional section provided with SRV responses and use A / AAAA records when useful
 
 # Links
 These third party resources provide useful information and use cases about HAProxy and DNS:
