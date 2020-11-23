@@ -52,4 +52,4 @@ These third party resources provide useful information and use cases about HAPro
 
 # TODO for this page
 
-- (Consul options related to DNS configuration)[https://www.consul.io/docs/agent/options#dns_config]
+- [Consul options related to DNS configuration](https://www.consul.io/docs/agent/options#dns_config)
