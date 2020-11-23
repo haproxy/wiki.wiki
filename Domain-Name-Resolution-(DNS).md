@@ -49,3 +49,7 @@ These third party resources provide useful information and use cases about HAPro
 ## Feature requests
 
 [Feature request in DNS subsystem](https://github.com/haproxy/haproxy/issues?q=is%3Aissue+is%3Aopen+label%3A%22subsystem%3A+dns%22++label%3A%22type%3A+feature%22+)
+
+# TODO for this page
+
+- (Consul options related to DNS configuration)[https://www.consul.io/docs/agent/options#dns_config]
