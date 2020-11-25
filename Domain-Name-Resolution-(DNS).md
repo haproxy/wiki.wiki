@@ -32,6 +32,37 @@ For example, the human readable name _www.haproxy.org_ resolves to the IP addres
 
   * Parse Additional section provided with SRV responses and use A / AAAA records when useful
 
+# Service discovery with SRV records
+HAProxy supports DNS SRV records to perform Service Discovery. In this use case, HAProxy will update:
+* the server FQDN with the SRV record target field
+* the server port with the SRV record port field
+* the server weight with the SRV record weight field
+All other fields from the SRV record are ignored
+
+As stated in RFC 2782, the SRV query has a specific format, such as: "_Service._Proto.Name". You have to use the same format in your HAProxy configuration:
+```
+server-template myapp 10 _http._tcp.srv.hapro.xyz check resolvers mydns
+```
+
+**NOTE**: don't add a TCP port after the hostname, it will be ignored and replaced by the one provided in the SRV record.
+
+## Runtime API
+
+You can observe the SRV record resolution in action through the runtime API. Run `show servers state`, it will output something like:
+
+```
+3 be 1 www1 192.168.1.71 0 64 1 1 3 7 0 0 7 0 0 0 srv1.hapro.xyz 80 _http._tcp.srv.hapro.xyz 0
+3 be 2 www2 192.168.1.122 0 64 1 1 3 7 0 0 7 0 0 0 srv2.hapro.xyz 80 _http._tcp.srv.hapro.xyz 0
+3 be 3 www3 10.42.3.3 0 64 1 1 4 8 2 0 6 0 0 0 srv3.hapro.xyz 80 _http._tcp.srv.hapro.xyz 0
+3 be 4 www4 37.187.96.49 2 64 1 1 7 6 3 4 6 0 0 0 srv4.hapro.xyz 80 _http._tcp.srv.hapro.xyz 0
+```
+You can see the fqdn associated to the server, the TCP port provided by the SRV record and the SRV hostname associated to the server.
+
+## Additional Records
+In most cases, DNS servers return the SRV target resolution in the Additional section of the response. HAProxy can adapt itself to server's behavior: 
+* when the DNS server returns Additional Records, HAProxy will use them when they are relevant, or will trigger a separated DNS request for targeted fqdn
+* When the server doesn't send any Additional records, then HAProxy will trigger A/AAAA resolutions automatically for each fqdn associated to a server
+
 # Links
 These third party resources provide useful information and use cases about HAProxy and DNS:
 
