@@ -84,6 +84,30 @@ backend myapp
   server srv1 srv1.foo.dom.com:8080 check resolvers mydns
 ```
 
+## Dedicated use cases
+
+### Resolvers section for Consul
+
+Usually, consul agent listen on the loopback address and exposes its DNS service on port 8600. Furthermore, it is recommended to use SRV records with Consul, so we want to increase the **accepted_payload_size** to its maximum value. Finally, some timers may be adjusted, based on the use case:
+
+```
+resolvers local
+  nameserver consul 127.0.0.1:8600
+  accepted_payload_size 8142
+  hold valid           60s
+  hold obsolete        60s
+```
+
+### Resolvers section for AWS
+
+In a dynamic environment such as AWS, it is recommended to parse resolv.conf file to discover the nameserver IP addresses. (if you use Consul on top of AWS, please apply the Consul recommendations). Depending on the size of the backend, the **accepted_payload_size** should be set too.
+
+```
+resolvers local
+  parse-resolv-conf
+  accepted_payload_size 8142
+```
+
 
 # Service discovery with SRV records
 HAProxy supports DNS SRV records to perform Service Discovery. In this use case, HAProxy will update:
