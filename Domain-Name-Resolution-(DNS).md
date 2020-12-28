@@ -100,7 +100,7 @@ resolvers local
 
 ### Resolvers section for AWS
 
-In a dynamic environment such as AWS, it is recommended to parse resolv.conf file to discover the nameserver IP addresses. (if you use Consul on top of AWS, please apply the Consul recommendations). Depending on the size of the backend, the **accepted_payload_size** should be set too.
+In a dynamic environment such as AWS, it is recommended to parse resolv.conf file to discover the nameserver IP addresses. (if you use Consul on top of AWS, please apply the [Consul recommendations](https://github.com/haproxy/wiki/wiki/Domain-Name-Resolution-(DNS)#resolvers-section-for-consul)). Depending on the size of the backend, the **accepted_payload_size** should be set too.
 
 ```
 resolvers local
