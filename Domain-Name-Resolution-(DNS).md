@@ -72,6 +72,19 @@ resolvers local
   hold obsolete        60s
 ```
 
+## Calling a resolvers section
+
+Use the directive **resolvers** on the server or default-server lines:
+
+```
+resolvers mydns
+  parse-resolv-conf
+
+backend myapp
+  server srv1 srv1.foo.dom.com:8080 check resolvers mydns
+```
+
+
 # Service discovery with SRV records
 HAProxy supports DNS SRV records to perform Service Discovery. In this use case, HAProxy will update:
 * the server FQDN with the SRV record target field
