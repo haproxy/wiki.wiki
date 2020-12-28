@@ -32,6 +32,46 @@ For example, the human readable name _www.haproxy.org_ resolves to the IP addres
 
   * Parse Additional section provided with SRV responses and use A / AAAA records when useful
 
+# The resolvers section
+
+In order to enable "runtime DNS resolution" in HAProxy, you first must configure a **resolvers** section. This section allows you to configure the name servers themselves as well as various timers regarding server name resolution.
+
+NOTE: multiple resolvers section can be set in a single HAProxy configuration. The right one should be linked wherever needed
+
+## Simplest configuration
+
+The resolvers section below is the simplest you could use and should work everywhere. It instructs HAProxy to use the name servers found in /etc/resolv.conf:
+
+```
+resolvers mydns
+  parse-resolv-conf
+```
+
+## Custom name servers
+
+The configuration snippet example below show how to configure multiple resolvers section to use different servernames:
+
+```
+resolvers local
+  parse-resolv-conf
+
+resolvers public
+  nameserver ggl1 8.8.8.8:53
+  nameserver ggl2 8.8.4.4:53
+```
+
+## Advanced configuration
+
+When default values are not good, we can customize them in an "advanced configuration:
+
+```
+resolvers local
+  nameserver consul 127.0.0.1:8600
+  accepted_payload_size 8142
+  hold valid           60s
+  hold obsolete        60s
+```
+
 # Service discovery with SRV records
 HAProxy supports DNS SRV records to perform Service Discovery. In this use case, HAProxy will update:
 * the server FQDN with the SRV record target field
