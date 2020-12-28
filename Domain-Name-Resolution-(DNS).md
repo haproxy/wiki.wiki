@@ -5,33 +5,6 @@ Domain Name Resolution or DNS is the naming system associating a human readable 
 
 For example, the human readable name _www.haproxy.org_ resolves to the IP address _51.15.8.218_ (at the time of writing this page).
 
-# History of Domain Name Resolution in HAProxy
-* Until version 1.5:
-
-  * Use the DNS resolver provided by the libc at configuration parsing time only
-
-* version 1.6:
-
-  * First asynchronous resolver available at runtime and able to follow-up a server's IP address change. Main use case was for AWS ec2 instances or ELBs getting whose IP address can change over time
-
-* version 1.7:
-
-  * New `init-addr` parameter to "enforce" a server IP address at configuration parsing time (to avoid blocking, errors or latency introduced by non-asynchronous DNS resolver from the libc
-
-* version 1.8:
-
-  * the ability to allow or prevent using the same IP multiple times in a backend
-  * the ability to use EDNS and announce a "large" payload size accepted by HAProxy
-  * support for SRV records, which can also change a server's weight and port
-
-* version 1.9:
-
-  * read /etc/resolve.conf file and to use name servers available in there
-
-* version 2.2:
-
-  * Parse Additional section provided with SRV responses and use A / AAAA records when useful
-
 # The resolvers section
 
 In order to enable "runtime DNS resolution" in HAProxy, you first must configure a **resolvers** section. This section allows you to configure the name servers themselves as well as various timers regarding server name resolution.
@@ -161,3 +134,31 @@ These third party resources provide useful information and use cases about HAPro
 # TODO for this page
 
 - [Consul options related to DNS configuration](https://www.consul.io/docs/agent/options#dns_config)
+
+# History of Domain Name Resolution in HAProxy
+* Until version 1.5:
+
+  * Use the DNS resolver provided by the libc at configuration parsing time only
+
+* version 1.6:
+
+  * First asynchronous resolver available at runtime and able to follow-up a server's IP address change. Main use case was for AWS ec2 instances or ELBs getting whose IP address can change over time
+
+* version 1.7:
+
+  * New `init-addr` parameter to "enforce" a server IP address at configuration parsing time (to avoid blocking, errors or latency introduced by non-asynchronous DNS resolver from the libc
+
+* version 1.8:
+
+  * the ability to allow or prevent using the same IP multiple times in a backend
+  * the ability to use EDNS and announce a "large" payload size accepted by HAProxy
+  * support for SRV records, which can also change a server's weight and port
+
+* version 1.9:
+
+  * read /etc/resolve.conf file and to use name servers available in there
+
+* version 2.2:
+
+  * Parse Additional section provided with SRV responses and use A / AAAA records when useful
+
