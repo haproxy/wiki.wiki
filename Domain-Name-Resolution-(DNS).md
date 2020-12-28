@@ -5,6 +5,14 @@ Domain Name Resolution or DNS is the naming system associating a human readable 
 
 For example, the human readable name _www.haproxy.org_ resolves to the IP address _51.15.8.218_ (at the time of writing this page).
 
+The main sections of this documentation are:
+* [the resolvers section](https://github.com/haproxy/wiki/wiki/Domain-Name-Resolution-(DNS)#the-resolvers-section)
+* [Service discovery with SRV records](https://github.com/haproxy/wiki/wiki/Domain-Name-Resolution-(DNS)#service-discovery-with-srv-records)
+* [Links](https://github.com/haproxy/wiki/wiki/Domain-Name-Resolution-(DNS)#links)
+* [Opened issues](https://github.com/haproxy/wiki/wiki/Domain-Name-Resolution-(DNS)#opened-issues)
+* [History of Name resolution in HAProxy](https://github.com/haproxy/wiki/wiki/Domain-Name-Resolution-(DNS)#history-of-domain-name-resolution-in-haproxy)
+* [TODO for this page](https://github.com/haproxy/wiki/wiki/Domain-Name-Resolution-(DNS)#todo-for-this-page)
+
 # The resolvers section
 
 In order to enable "runtime DNS resolution" in HAProxy, you first must configure a **resolvers** section. This section allows you to configure the name servers themselves as well as various timers regarding server name resolution.
@@ -131,10 +139,6 @@ These third party resources provide useful information and use cases about HAPro
 
 [Feature request in DNS subsystem](https://github.com/haproxy/haproxy/issues?q=is%3Aissue+is%3Aopen+label%3A%22subsystem%3A+dns%22++label%3A%22type%3A+feature%22+)
 
-# TODO for this page
-
-- [Consul options related to DNS configuration](https://www.consul.io/docs/agent/options#dns_config)
-
 # History of Domain Name Resolution in HAProxy
 * Until version 1.5:
 
@@ -161,4 +165,8 @@ These third party resources provide useful information and use cases about HAPro
 * version 2.2:
 
   * Parse Additional section provided with SRV responses and use A / AAAA records when useful
+
+# TODO for this page
+
+- [Consul options related to DNS configuration](https://www.consul.io/docs/agent/options#dns_config)
 
