@@ -15,6 +15,33 @@ HAProxy proposes different "hooks" in the traffic processing, allowing you to:
 * read agent's response
 * carry on processing this request
 
+These hooks can happen at the request or response phase.
+
+In a picture:
+
+```text
++--------------+
+|   Client     |
++------+-------+
+       ^
+       |
+       |
+       v
++------+-------+                    +---------+
+|   HAProxy   SPOE<---------------->+  Agent  |
++------+-------+                    +---------+
+       ^
+       |
+       |
+       |
+       v
++--------------+
+|   Server     |
++--------------+
+```
+
+
+
 
 # Links
 * [Extending HAProxy with SPOE](https://www.haproxy.com/fr/blog/extending-haproxy-with-the-stream-processing-offload-engine/) (blog article from April 2019)
