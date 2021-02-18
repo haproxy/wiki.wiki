@@ -6,7 +6,14 @@ Agents are standalone software and can be written in any language, as long as th
 First, HAProxy's internal way of working (high performance event driven model) is not compatible with some processing, such as "blocking" syscalls or libraries or heavy computation. These two types of processing will block or drastically slow down HAProxy event loop, hence slow down the whole traffic passing through the thread where said processing is happening.
 SPOE helps in both situations because it can be used to perform this blocking call or heavy processing in a third party software without impacting HAProxy performance at all.
 
-## SPOE use cases
+## How does it work exactly?
+HAProxy proposes different "hooks" in the traffic processing, allowing you to:
+* hang the traffic
+* collect data
+* call the agent
+* [process other traffic]
+* read agent's response
+* carry on processing this request
 
 
 # Links
