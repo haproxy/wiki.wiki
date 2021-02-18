@@ -40,6 +40,10 @@ In a picture:
 +--------------+
 ```
 
+# Supported language
+
+
+# Available SPOE Agents for HAProxy
 
 
 
