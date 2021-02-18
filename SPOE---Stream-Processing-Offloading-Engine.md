@@ -1,2 +1,18 @@
+# What is SPOE ???
+HAProxy's Stream Processing Offloading Engine is a technic which allows expanding HAProxy capabilities by calling Agents at different step of processing the traffic.
+Agents are standalone software and can be written in any language, as long as there is a SPOE library for it. HAProxy and Agents will use TCP connections to exchange information.
+
+## Why would I want to use SPOE?
+First, HAProxy's internal way of working (high performance event driven model) is not compatible with some processing, such as "blocking" syscalls or libraries or heavy computation. These two types of processing will block or drastically slow down HAProxy event loop, hence slow down the whole traffic passing through the thread where said processing is happening.
+SPOE helps in both situations because it can be used to perform this blocking call or heavy processing in a third party software without impacting HAProxy performance at all.
+
+## SPOE use cases
+
+
 # Links
 * [Extending HAProxy with SPOE](https://www.haproxy.com/fr/blog/extending-haproxy-with-the-stream-processing-offload-engine/) (blog article from April 2019)
+
+# SPOE history
+
+* HAProxy 1.7
+  * first release of SPOE
