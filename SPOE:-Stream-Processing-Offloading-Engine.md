@@ -52,6 +52,9 @@ Languages with a SPOE library:
 
 # Available SPOE Agents for HAProxy
 
+| Name | Description | Status  |
+|:-----|:------------|:-------:|
+| [mod_defender](https://github.com/haproxy/haproxy/tree/master/contrib/mod_defender) | whitelist based WAF that uses [NAXSI](https://github.com/nbs-system/naxsi) compatible rules configuration format. NOTE: analyse limited to one tune.bufsize and on the request side only | not production ready |
 
 
 # Links
