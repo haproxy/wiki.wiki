@@ -45,10 +45,10 @@ Languages with a SPOE library:
 | Language | Url  | Status  |
 |:---------|:-----|:-------:|
 | .Net | [haproxytech/haproxy-spoa-dotnet](https://github.com/haproxytech/haproxy-spoa-dotnet) | beta |
-| C |
+| C | [haproxy/spoa_example](https://github.com/haproxy/haproxy/tree/master/contrib/spoa_example) | beta |
 | Golang | [criteo/haproxy-spoe-go](https://github.com/criteo/haproxy-spoe-go) | beta |
 | Golang | [negasus/haproxy-spoe-go](https://github.com/negasus/haproxy-spoe-go) | beta |
-| Python |
+| Python | [haproxy/spoa_server](https://github.com/haproxy/haproxy/tree/master/contrib/spoa_server) | beta |
 
 # Available SPOE Agents for HAProxy
 
