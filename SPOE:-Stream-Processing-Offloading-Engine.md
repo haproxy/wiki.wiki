@@ -58,6 +58,8 @@ Languages with a SPOE library:
 | [haproxy/modsecurity](https://github.com/haproxy/haproxy/tree/master/contrib/modsecurity) | Modsecurity Web Application Firewall (WAF). **Due to current SPOE limitation, the analyse is limited to one tune.bufsize and on the request side only** | not production ready |
 | [haproxytech/opentracing](https://github.com/haproxytech/spoa-opentracing) | send data to distributed tracing systems via the OpenTracing API | beta |
 | [haproxytech/spoa-mirror](https://github.com/haproxytech/spoa-mirror) | Traffic mirroring | beta |
+| [haproxytech/consul-connect](https://github.com/haproxytech/haproxy-consul-connect) | Consul connect "intention" validation | beta |
+
 
 # Links
 * [Extending HAProxy with SPOE](https://www.haproxy.com/fr/blog/extending-haproxy-with-the-stream-processing-offload-engine/) (blog article from April 2019)
