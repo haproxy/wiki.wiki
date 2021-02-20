@@ -54,9 +54,10 @@ Languages with a SPOE library:
 
 | Name | Description | Status  |
 |:-----|:------------|:-------:|
-| [mod_defender](https://github.com/haproxy/haproxy/tree/master/contrib/mod_defender) | whitelist based Web Application Firewall (WAF) that uses [NAXSI](https://github.com/nbs-system/naxsi) compatible rules configuration format. **Due to current SPOE limitation, the analyse is limited to one tune.bufsize and on the request side only** | not production ready |
-| [modsecurity](https://github.com/haproxy/haproxy/tree/master/contrib/modsecurity) | Modsecurity Web Application Firewall (WAF). **Due to current SPOE limitation, the analyse is limited to one tune.bufsize and on the request side only** | not production ready |
-
+| [haproxy/mod_defender](https://github.com/haproxy/haproxy/tree/master/contrib/mod_defender) | whitelist based Web Application Firewall (WAF) that uses [NAXSI](https://github.com/nbs-system/naxsi) compatible rules configuration format. **Due to current SPOE limitation, the analyse is limited to one tune.bufsize and on the request side only** | not production ready |
+| [haproxy/modsecurity](https://github.com/haproxy/haproxy/tree/master/contrib/modsecurity) | Modsecurity Web Application Firewall (WAF). **Due to current SPOE limitation, the analyse is limited to one tune.bufsize and on the request side only** | not production ready |
+| [haproxytech/opentracing](https://github.com/haproxytech/spoa-opentracing) | send data to distributed tracing systems via the OpenTracing API | beta |
+| [haproxytech/spoa-mirror](https://github.com/haproxytech/spoa-mirror) | Traffic mirroring | beta |
 
 # Links
 * [Extending HAProxy with SPOE](https://www.haproxy.com/fr/blog/extending-haproxy-with-the-stream-processing-offload-engine/) (blog article from April 2019)
