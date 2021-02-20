@@ -41,7 +41,13 @@ In a picture:
 ```
 
 # Supported language
-
+Languages with a SPOE library:
+| Language | Url  | Status  |
+|:---------|:-----|:-------:|
+| .Net |
+| C |
+| Golang | [criteo/haproxy-spoe-go](https://github.com/criteo/haproxy-spoe-go) | beta |
+| Python |
 
 # Available SPOE Agents for HAProxy
 
