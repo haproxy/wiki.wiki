@@ -66,5 +66,13 @@ Languages with a SPOE library:
 
 # SPOE history
 
+* HAProxy 1.9:
+  * SPOE 1.2: https://www.haproxy.org/download/1.9/doc/SPOE.txt
+  * Introduction of logging
+
+* HAProxy 1.8:
+  * SPOE 1.2 introduced: https://www.haproxy.org/download/1.8/doc/SPOE.txt
+  * Introduction of "spoe-groups"
+
 * HAProxy 1.7
-  * first release of SPOE
+  * first release of SPOE: [https://www.haproxy.org/download/1.7/doc/SPOE.txt](https://www.haproxy.org/download/1.7/doc/SPOE.txt)
