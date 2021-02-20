@@ -44,7 +44,7 @@ In a picture:
 Languages with a SPOE library:
 | Language | Url  | Status  |
 |:---------|:-----|:-------:|
-| .Net |
+| .Net | [haproxytech/haproxy-spoa-dotnet](https://github.com/haproxytech/haproxy-spoa-dotnet) | beta |
 | C |
 | Golang | [criteo/haproxy-spoe-go](https://github.com/criteo/haproxy-spoe-go) | beta |
 | Python |
