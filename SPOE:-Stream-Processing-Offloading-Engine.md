@@ -1,4 +1,4 @@
-# What is SPOE ???
+# What is SPOE ?
 HAProxy's Stream Processing Offloading Engine is a technic which allows expanding HAProxy capabilities by calling Agents at different step of processing the traffic.
 Agents are standalone software and can be written in any language, as long as there is a SPOE library for it. HAProxy and Agents will use TCP connections to exchange information.
 
