@@ -48,7 +48,9 @@ Languages with a SPOE library:
 | C | [haproxy/spoa_example](https://github.com/haproxy/haproxy/tree/master/contrib/spoa_example) | beta |
 | Golang | [criteo/haproxy-spoe-go](https://github.com/criteo/haproxy-spoe-go) | beta |
 | Golang | [negasus/haproxy-spoe-go](https://github.com/negasus/haproxy-spoe-go) | beta |
+| Lua | [haproxy/spoa_server](https://github.com/haproxy/haproxy/tree/master/contrib/spoa_server) | beta |
 | Python | [haproxy/spoa_server](https://github.com/haproxy/haproxy/tree/master/contrib/spoa_server) | beta |
+
 
 # Available SPOE Agents for HAProxy
 
