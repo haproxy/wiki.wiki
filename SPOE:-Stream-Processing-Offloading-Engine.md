@@ -56,7 +56,7 @@ Languages with a SPOE library:
 
 | Name | Description | Status  |
 |:-----|:------------|:-------:|
-| [haproxy/mod_defender](https://github.com/haproxytech/spoa-mod_defender) | whitelist based Web Application Firewall (WAF) that uses [NAXSI](https://github.com/nbs-system/naxsi) compatible rules configuration format. **Due to current SPOE limitation, the analyse is limited to one tune.bufsize and on the request side only** | not production ready |
+| [haproxy/spoa-mod_defender](https://github.com/haproxytech/spoa-mod_defender) | whitelist based Web Application Firewall (WAF) that uses [NAXSI](https://github.com/nbs-system/naxsi) compatible rules configuration format. **Due to current SPOE limitation, the analyse is limited to one tune.bufsize and on the request side only** | not production ready |
 | [haproxy/spoa-modsecurity](https://github.com/haproxy/spoa-modsecurity) | Modsecurity v2 Web Application Firewall (WAF). **Due to current SPOE limitation, the analysis is limited to one tune.bufsize and on the request side only** | not production ready |
 | [rikatz/spoa-modsecurity-python](https://github.com/rikatz/spoa-modsecurity-python) | Modsecurity v3 Web Application Firewall (WAF). **Due to current SPOE limitation, the analyse is limited to one tune.bufsize and on the request side only** | beta |
 | [haproxytech/opentracing](https://github.com/haproxytech/spoa-opentracing) | send data to distributed tracing systems via the OpenTracing API | beta |
