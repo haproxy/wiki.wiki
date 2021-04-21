@@ -48,7 +48,7 @@ Languages with a SPOE library:
 | C | [haproxy/spoa-example](https://github.com/haproxy/spoa-example) | beta |
 | Golang | [criteo/haproxy-spoe-go](https://github.com/criteo/haproxy-spoe-go) | beta |
 | Golang | [negasus/haproxy-spoe-go](https://github.com/negasus/haproxy-spoe-go) | beta |
-| Lua | [haproxy/spoa_server](https://github.com/haproxy/haproxy/tree/master/contrib/spoa_server) | beta |
+| Lua | [haproxy/spoa-server](https://github.com/haproxy/spoa-server) | beta |
 | Python | [haproxy/spoa_server](https://github.com/haproxy/haproxy/tree/master/contrib/spoa_server) | beta |
 
 
@@ -57,7 +57,7 @@ Languages with a SPOE library:
 | Name | Description | Status  |
 |:-----|:------------|:-------:|
 | [haproxy/mod_defender](https://github.com/haproxy/haproxy/tree/master/contrib/mod_defender) | whitelist based Web Application Firewall (WAF) that uses [NAXSI](https://github.com/nbs-system/naxsi) compatible rules configuration format. **Due to current SPOE limitation, the analyse is limited to one tune.bufsize and on the request side only** | not production ready |
-| [haproxy/modsecurity](https://github.com/haproxy/haproxy/tree/master/contrib/modsecurity) | Modsecurity v2 Web Application Firewall (WAF). **Due to current SPOE limitation, the analyse is limited to one tune.bufsize and on the request side only** | not production ready |
+| [haproxy/spoa-modsecurity](https://github.com/haproxy/spoa-modsecurity) | Modsecurity v2 Web Application Firewall (WAF). **Due to current SPOE limitation, the analysis is limited to one tune.bufsize and on the request side only** | not production ready |
 | [rikatz/spoa-modsecurity-python](https://github.com/rikatz/spoa-modsecurity-python) | Modsecurity v3 Web Application Firewall (WAF). **Due to current SPOE limitation, the analyse is limited to one tune.bufsize and on the request side only** | beta |
 | [haproxytech/opentracing](https://github.com/haproxytech/spoa-opentracing) | send data to distributed tracing systems via the OpenTracing API | beta |
 | [haproxytech/spoa-mirror](https://github.com/haproxytech/spoa-mirror) | Traffic mirroring | beta |
