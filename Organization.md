@@ -44,7 +44,7 @@ In addition to the mailing list, is a web-based Discourse forum on https://disco
   - Willy Tarreau <w@1wt.eu> (backup admin)
 
 ### IRC
-An haproxy IRC channel is available on FreeNode: [`irc://chat.freenode.net/%23haproxy`](irc://chat.freenode.net/%23haproxy). There doesn't seem to be publicly accessible archives, and it is not listed in [FreeNode's Logbot](https://freenode.logbot.info/). A bot keeps it synchronized with the Slack channel (see below). This channel is administered by:
+An haproxy IRC channel is available on FreeNode: [`irc://irc.libera.chat/%23haproxy`](irc://irc.libera.chat/%23haproxy). There doesn't seem to be publicly accessible archives. A bot keeps it synchronized with the Slack channel (see below). This channel is administered by:
   - Dinko Korunic <dinko.korunic@gmail.com> (admin)
 
 ### Slack
