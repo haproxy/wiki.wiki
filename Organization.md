@@ -46,6 +46,8 @@ In addition to the mailing list, is a web-based Discourse forum on https://disco
 ### IRC
 An haproxy IRC channel is available on Libera.chat: [`irc://irc.libera.chat/%23haproxy`](irc://irc.libera.chat/%23haproxy). There doesn't seem to be publicly accessible archives. A bot keeps it synchronized with the Slack channel (see below). This channel is administered by:
   - Dinko Korunic <dinko.korunic@gmail.com> (admin)
+  - Tim Düsterhus <tim@bastelstu.be> (admin)
+  - Jérôme Magnin <jerome@layaute.net> (admin)
 
 ### Slack
 There is also a Slack channel dedicated to haproxy on https://slack.haproxy.org/. However there are no publicly accessible archives, and access to the channel is restricted to users having an account only, which can be obtained by requesting an invite. It is probably safer than Discourse or the mailing list to exchange confidential information there but on the other hand, by not being indexable nor publicly searchable, these discussions do not benefit anybody else. As such this channel is more recommended for people seeking support on very specific points, while Discourse and the mailing list are more recommended for people seeking general guidance. This channel is administered by:
