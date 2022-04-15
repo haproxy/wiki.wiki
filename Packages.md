@@ -2,10 +2,24 @@
 
 Various people maintain packages or build recipes for various operating systems and Linux distributions. The list below is not exhaustive and will be completed over time based on submissions. However, it should only reflect initiatives where the actors are willing to follow the life cycle of the branches they package, as there's nothing worse than stopping to provide maintenance fixes to users!
 
+## Community maintained Repositories
+
 |  Operating system                      | haproxy version(s) | Maintainer(s)          | package name / links  |
 |:--------------------------------------:|:------------------:|------------------------|:----------------------|
-| Ubuntu 14+                             | all 1.6 to 2.2     | Vincent Bernat, Apollon Oikonomopoulos, Prach Pongpanich <team+haproxy@tracker.debian.org> | https://haproxy.debian.net/    https://packages.debian.org/haproxy |
-| Debian 8+                              | all 1.6 to 2.2     | Vincent Bernat, Apollon Oikonomopoulos, Prach Pongpanich <team+haproxy@tracker.debian.org> | https://haproxy.debian.net/    https://packages.debian.org/haproxy |
+| Ubuntu 14+                             | all 1.6 to 2.5     | Vincent Bernat, Apollon Oikonomopoulos, Prach Pongpanich <team+haproxy@tracker.debian.org> | https://haproxy.debian.net/  |
+| Debian 8+                              | all 1.6 to 2.5     | Vincent Bernat, Apollon Oikonomopoulos, Prach Pongpanich <team+haproxy@tracker.debian.org> | https://haproxy.debian.net/ |
+| Debian / Ubuntu                        | Bleeding Edge Dev Version | William Lallemand | https://software.opensuse.org/download/package?package=haproxy&project=home%3Awlallemand |
+| Docker (Alpine,Debian,Ubuntu)          | 1.5+             | Dinko Korunic <dinko.korunic@gmail.com>  | https://hub.docker.com/r/haproxytech |
+
+
+
+
+## Official Distribution Repositories
+
+|  Operating system                      | haproxy version(s) | Maintainer(s)          | package name / links  |
+|:--------------------------------------:|:------------------:|------------------------|:----------------------|
+| Ubuntu 14+                             | all 1.6 to 2.2     | Vincent Bernat, Apollon Oikonomopoulos, Prach Pongpanich <team+haproxy@tracker.debian.org> | https://packages.debian.org/haproxy |
+| Debian 8+                              | all 1.6 to 2.2     | Vincent Bernat, Apollon Oikonomopoulos, Prach Pongpanich <team+haproxy@tracker.debian.org> | https://packages.debian.org/haproxy |
 | Red Hat 6-8                            | 1.5, 1.8           | Ryan O'Hara <rohara@redhat.com>  | |
 | Fedora                                 | 32: 2.1<br/>33: 2.2| Ryan O'Hara <rohara@redhat.com>  | |
 | SuSE / OpenSuSE                        |                    | Marcus Rückert <darix@web.de>    | |
