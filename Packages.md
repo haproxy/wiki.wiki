@@ -14,7 +14,7 @@ Various people maintain packages or build recipes for various operating systems 
 
 
 
-## Official Distribution repositories
+## Official distribution repositories
 
 |  Operating system                      | haproxy version(s) | Maintainer(s)          | package name / links  |
 |:--------------------------------------:|:------------------:|------------------------|:----------------------|
