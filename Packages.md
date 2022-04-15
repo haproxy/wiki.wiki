@@ -2,7 +2,7 @@
 
 Various people maintain packages or build recipes for various operating systems and Linux distributions. The list below is not exhaustive and will be completed over time based on submissions. However, it should only reflect initiatives where the actors are willing to follow the life cycle of the branches they package, as there's nothing worse than stopping to provide maintenance fixes to users!
 
-## Community maintained Repositories
+## Community maintained repositories
 
 |  Operating system                      | haproxy version(s) | Maintainer(s)          | package name / links  |
 |:--------------------------------------:|:------------------:|------------------------|:----------------------|
@@ -14,7 +14,7 @@ Various people maintain packages or build recipes for various operating systems 
 
 
 
-## Official Distribution Repositories
+## Official Distribution repositories
 
 |  Operating system                      | haproxy version(s) | Maintainer(s)          | package name / links  |
 |:--------------------------------------:|:------------------:|------------------------|:----------------------|
