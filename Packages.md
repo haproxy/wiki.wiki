@@ -1,1 +1,18 @@
 # Packages
+
+Various people maintain packages or build recipes for various operating systems and Linux distributions. The list below is not exhaustive and will be completed over time based on submissions. However, it should only reflect initiatives where the actors are willing to follow the life cycle of the branches they package, as there's nothing worse than stopping to provide maintenance fixes to users!
+
+|  Operating system                      | haproxy version(s) | Maintainer(s)          | package name / links  |
+|:--------------------------------------:|:------------------:|------------------------|:----------------------|
+| Ubuntu 14+                             | all 1.6 to 2.2     | Vincent Bernat, Apollon Oikonomopoulos, Prach Pongpanich <team+haproxy@tracker.debian.org> | https://haproxy.debian.net/    https://packages.debian.org/haproxy |
+| Debian 8+                              | all 1.6 to 2.2     | Vincent Bernat, Apollon Oikonomopoulos, Prach Pongpanich <team+haproxy@tracker.debian.org> | https://haproxy.debian.net/    https://packages.debian.org/haproxy |
+| Red Hat 6-8                            | 1.5, 1.8           | Ryan O'Hara <rohara@redhat.com>  | |
+| Fedora                                 | 32: 2.1<br/>33: 2.2| Ryan O'Hara <rohara@redhat.com>  | |
+| SuSE / OpenSuSE                        |                    | Marcus Rückert <darix@web.de>    | |
+| Gentoo                                 | 1.8+               | Christian Ruppert <idl0r@gentoo.org> | https://packages.gentoo.org/packages/net-proxy/haproxy |
+| Arch Linux                              | 2.2                | Johannes Löthberg <johannes@kyriasis.com>, Christian Hesse <mail@eworm.de> | https://www.archlinux.org/packages/community/x86_64/haproxy/ |
+| Alpine Linux                           | 2.2                | Natanael Copa <ncopa@alpinelinux.org> | https://pkgs.alpinelinux.org/package/edge/main/x86/haproxy |
+| OpenWRT                                | 18/06:1.8<br/>19/07:2.0<br/>master:2.2  | Christian Lachner <gladiac@gmail.com>, Thomas Heil <heil@terminal-consulting.de> | |
+| FreeBSD                                | 1.7+             | Dmitry Sivachenko <demon@FreeBSD.org> | |
+| Docker (Alpine,Debian)                 | 1.7+             | The Docker Community   | download:https://hub.docker.com/_/haproxy/  <br/>contrib:https://github.com/docker-library/haproxy/ |
+| Docker (Alpine,Debian,Ubuntu)          | 1.5+             | Dinko Korunic <dinko.korunic@gmail.com>  | https://hub.docker.com/r/haproxytech |
