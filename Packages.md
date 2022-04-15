@@ -35,4 +35,4 @@ These distributions maintain an HAProxy package. Some could be a few versions be
 | OpenWRT                                | 18/06:1.8<br/>19/07:2.0<br/>master:2.2  | Christian Lachner <gladiac@gmail.com>, Thomas Heil <heil@terminal-consulting.de> | |
 | FreeBSD                                | 1.7+             | Dmitry Sivachenko <demon@FreeBSD.org> | |
 | Docker (Alpine,Debian)                 | 1.7+             | The Docker Community   | download:https://hub.docker.com/_/haproxy/  <br/>contrib:https://github.com/docker-library/haproxy/ |
-| Docker (Alpine,Debian,Ubuntu)          | 1.5+             | Dinko Korunic <dinko.korunic@gmail.com>  | https://hub.docker.com/r/haproxytech |
+
