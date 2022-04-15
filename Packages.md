@@ -4,6 +4,9 @@ Various people maintain packages or build recipes for various operating systems 
 
 ## Community maintained repositories
 
+These repositories are actively maintained by the community and provide up to date packages that follow the HAProxy maintenance cycle.
+
+
 |  Operating system                      | haproxy version(s) | Maintainer(s)          | package name / links  |
 |:--------------------------------------:|:------------------:|------------------------|:----------------------|
 | Ubuntu 14+                             | all 1.6 to 2.5     | Vincent Bernat, Apollon Oikonomopoulos, Prach Pongpanich <team+haproxy@tracker.debian.org> | https://haproxy.debian.net/  |
@@ -15,6 +18,9 @@ Various people maintain packages or build recipes for various operating systems 
 
 
 ## Official distribution repositories
+
+These distributions maintain an HAProxy package. Some could be a few versions behind and you might want to use a community package if you want the latest fixes or features.
+
 
 |  Operating system                      | haproxy version(s) | Maintainer(s)          | package name / links  |
 |:--------------------------------------:|:------------------:|------------------------|:----------------------|
