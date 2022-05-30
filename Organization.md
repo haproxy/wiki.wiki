@@ -99,6 +99,7 @@ The current list of committers is:
   - William Lallemand <wlallemand@haproxy.org>
   - Olivier Houchard <cognet@ci0.org>
   - Cyril Bonté <cyril.bonte@free.fr>
+  - Amaury Denoyelle <adenoyelle@haproxy.com>
 
 ## Tools and services
 All these best practices involve a large number of efforts that cannot be carried by developers alone, and that will often surpass their skills in certain areas. For this reason, the project relies on a wide number of external tools and services, often proposed by the people managing them based on availability and preferences, sometimes based on generous life-time donations from some companies willing to contribute to the project.
