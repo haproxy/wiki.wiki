@@ -110,3 +110,34 @@ If you already have another tpm2-abrmd instance running, then the second one wil
 ```text
 ERROR:tcti:src/tss2-tcti/tcti-device.c:451:Tss2_Tcti_Device_Init() Failed to open specified TCTI device file /dev/tpm0: Device or resource busy
 ```
+
+### tpm2-tools
+The [tpm2-tools](https://github.com/tpm2-software/tpm2-tools) repository is an optional one that could be used as well. It provides a plethora of applications that allow to manage TPM2 keys and that communicate directly with the chip. 
+It also provides debugging tools such as tpm2_rc_decode which should give detailed information about an error code that you could have received while performing tpm operations.
+During testing I sometimes managed to put my TPM chip in "DA lockout mode", a kind of security mode that I could get out of either by clearing the TPM chip contents directly from the BIOS, or by calling the tpm2_clear command (as user 'tss').
+
+
+### TPM2 simulator
+Many TPM2 simulators exist already. They allow to test a TPM setup without interacting with an actual TPM chip.
+The simulator suggested by the provider's documentation is IBM's one. You just need to get it from [Microsoft/IBM TPM2 simulator](https://sourceforge.net/projects/ibmswtpm2) and run the 'tpm_server' app.
+The abrmd should then be launched as follows
+```text
+sudo -u tss tpm2-abrmd --tcti mssim:host=localhost,port=2321
+```
+The provider side of the chain will be configured the same way (and behave the same way as well).
+
+### Actual execution
+Once your TPM2 setup is running, you can create TPM2 keys and certificate directly from openssl. The following command will create a key and self-signed certificate via the tpm2 provider:
+```text
+openssl req -provider tpm2 -x509 -subj "/C=GB/CN=foo" -keyout testkey.pem -out testcert.pem
+```
+Depending on the way you installed openssl and the provider, you might need to add a -provider-path option as well.
+You could check that your certificate is valid by using it in an openssl server instance:
+```text
+openssl s_server -provider tpm2 -provider default -propquery ?provider=tpm2 -accept 4443 -www -key testkey.pem -cert testcert.pem
+
+curl --cacert testcert.pem --insecure https://localhost:4443/
+```
+The curl call should be successful and you should receive an html status message including information about the ciphers used and various session parameters (because of the -www option).
+
+Once you have a usable PEM certificate (which contains the private key and certificate), you can use it in an HAProxy frontend and handshakes should work. No provider-specific option needs to be added to frontend and backend configuration lines, the proper use of the loaded provider will be completely managed by OpenSSL.
