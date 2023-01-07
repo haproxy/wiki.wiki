@@ -14,7 +14,7 @@ These repositories are actively maintained by the community and provide up to da
 | Debian / Ubuntu                        | Bleeding Edge Dev Version | William Lallemand  https://github.com/wlallemand/haproxy-nightly-build/issues| https://software.opensuse.org/download/package?package=haproxy&project=home%3Awlallemand |
 | Docker (Alpine,Debian,Ubuntu)          | 1.5+             | Dinko Korunic <dinko.korunic@gmail.com>  | https://hub.docker.com/r/haproxytech |
 | RHEL/CentOS 7       | 1.6 to 2.2             | IUS https://github.com/search?q=org%3Aiusrepo+haproxy  | https://ius.io/ |
-| RHEL/CentOS 6/7/8/9 + QuicTLS  | 1.8 to 2.6 | Zenetys https://github.com/zenetys/rpm-haproxy | https://packages.zenetys.com/latest/redhat/ |
+| RHEL/CentOS 6/7/8/9 + QuicTLS  | 1.8 to 2.7 | Zenetys https://github.com/zenetys/rpm-haproxy | https://packages.zenetys.com/latest/redhat/ |
 
 
 
