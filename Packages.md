@@ -9,8 +9,8 @@ These repositories are actively maintained by the community and provide up to da
 
 |  Operating system                      | haproxy version(s) | Maintainer(s)          | package name / links  |
 |:--------------------------------------:|:------------------:|------------------------|:----------------------|
-| Ubuntu 14+                             | all 1.6 to 2.5     | Vincent Bernat, Apollon Oikonomopoulos, Prach Pongpanich <team+haproxy@tracker.debian.org> | https://haproxy.debian.net/  |
-| Debian 8+                              | all 1.6 to 2.5     | Vincent Bernat, Apollon Oikonomopoulos, Prach Pongpanich <team+haproxy@tracker.debian.org> | https://haproxy.debian.net/ |
+| Ubuntu 14+                             | all 1.8 to 2.7     | Vincent Bernat, Apollon Oikonomopoulos, Prach Pongpanich <team+haproxy@tracker.debian.org> | https://haproxy.debian.net/  |
+| Debian 8+                              | all 1.8 to 2.7     | Vincent Bernat, Apollon Oikonomopoulos, Prach Pongpanich <team+haproxy@tracker.debian.org> | https://haproxy.debian.net/ |
 | Debian / Ubuntu                        | Bleeding Edge Dev Version | William Lallemand  https://github.com/wlallemand/haproxy-nightly-build/issues| https://software.opensuse.org/download/package?package=haproxy&project=home%3Awlallemand |
 | Docker (Alpine,Debian,Ubuntu)          | 1.5+             | Dinko Korunic <dinko.korunic@gmail.com>  | https://hub.docker.com/r/haproxytech |
 | RHEL/CentOS 7       | 1.6 to 2.2             | IUS https://github.com/search?q=org%3Aiusrepo+haproxy  | https://ius.io/ |
