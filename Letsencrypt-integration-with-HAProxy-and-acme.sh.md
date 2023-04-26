@@ -52,7 +52,7 @@ Write the thumbprint somewhere, it will be used to configure HAProxy.
 
 ## Configure HAProxy
 
-acme.sh is able to run in stateless mode, which means it will only be used as an ACME client, but the HTTP challenge will be delivered by a third-party, in our case this will be HAProxy. In order to achieve this, HAProxy needs to return a specific value.
+acme.sh is able to run in [stateless](https://github.com/acmesh-official/acme.sh/wiki/Stateless-Mode/) mode, which means it will only be used as an ACME client, but the HTTP challenge will be delivered by a third-party, in our case this will be HAProxy. In order to achieve this, HAProxy needs to return a specific value.
 
 Create the directory for certificates:
 
