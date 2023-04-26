@@ -107,7 +107,7 @@ Once the certificate is generated you can deploy it in the certs directory and t
 You must set the `DEPLOY_HAPROXY_STATS_SOCKET` and `DEPLOY_HAPROXY_PEM_PATH` with the rights value corresponding to the path of the haproxy socket and the directory which will store the certificates. Be careful not to add any trailing slash in DEPLOY_HAPROXY_PEM_PATH as it won't be able to match the haproxy configuration.
 
     root@ubuntu:~# sudo -u acme -s
-    acme@ubuntu:~$ DEPLOY_HAPROXY_HOT_UPDATE=yes DEPLOY_HAPROXY_STATS_SOCKET=/var/run/haproxy/admin.sock DEPLOY_HAPROXY_PEM_PATH=/etc/haproxy/certs acme.sh --deploy --debug -d domain1.com --deploy-hook haproxy
+    acme@ubuntu:~$ DEPLOY_HAPROXY_HOT_UPDATE=yes DEPLOY_HAPROXY_STATS_SOCKET=/var/run/haproxy/admin.sock DEPLOY_HAPROXY_PEM_PATH=/etc/haproxy/certs acme.sh --deploy -d domain1.com --deploy-hook haproxy
     [Mon Apr 24 02:17:31 PM UTC 2023] The domain 'domain1.com' seems to have a ECC cert already, lets use ecc cert.
     [Mon Apr 24 02:17:31 PM UTC 2023] Deploying PEM file
     [Mon Apr 24 02:17:31 PM UTC 2023] Moving new certificate into place
