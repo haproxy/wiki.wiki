@@ -134,9 +134,60 @@ And then directly with curl:
     $ curl https://domain1.com
 
 
-## Updating the certificates
-(TODO)
- 
+## Certificate renewal
+
+The certificates can be renewed and updated automatically using the `--cron` option.
+It is recommend to use the crontab of the `acme` user or a [systemd timer](https://github.com/acmesh-official/acme.sh/wiki/Using-systemd-units-instead-of-cron).
+
+### Systemd Timer
+
+Inspired from https://github.com/acmesh-official/acme.sh/wiki/Using-systemd-units-instead-of-cron
+
+Create a new systemd service in /etc/systemd/system/aceme_letsencrypt.service:
+
+    [Unit]
+    Description=Renew Let's Encrypt certificates using acme.sh
+    After=network-online.target
+    
+    [Service]
+    Type=oneshot
+    # --home's argument should be where the acme.sh script resides.
+    ExecStart=/usr/local/bin/acme.sh --cron
+    User=acme
+    Group=acme
+    
+    SuccessExitStatus=0 2
+
+
+Test the service:
+
+    root@ubuntu:~# systemctl daemon-reload
+    root@ubuntu:~# systemctl start acme_letsencrypt
+
+Create a time in `/etc/systemd/system/acme_letsencrypt.timer`
+
+    [Unit]
+    Description=Daily renewal of Let's Encrypt's certificates
+
+    [Timer]
+    OnCalendar=daily
+    RandomizedDelaySec=1h
+    Persistent=true
+
+    [Install]
+    WantedBy=timers.target
+
+Enable the timer:
+
+    root@ubuntu:~# systemctl start acme_letsencrypt.timer
+    root@ubuntu:~# systemctl enable acme_letsencrypt.timer
+
+### Crontab
+
+Using the crontab is easy since this is integrated in acme.sh:
+
+    root@ubuntu:~# sudo -u acme -s
+    acme@ubuntu:~$ acme.sh --install-cronjob
 
 
 
