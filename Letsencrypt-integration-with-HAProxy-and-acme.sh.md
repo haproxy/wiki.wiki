@@ -137,7 +137,7 @@ And then directly with curl:
 ## Certificate renewal
 
 The certificates can be renewed and updated automatically using the `--cron` option.
-It is recommend to use the crontab of the `acme` user or a [systemd timer](https://github.com/acmesh-official/acme.sh/wiki/Using-systemd-units-instead-of-cron).
+It is recommended to use the crontab of the `acme` user or a [systemd timer](https://github.com/acmesh-official/acme.sh/wiki/Using-systemd-units-instead-of-cron).
 
 ### Systemd Timer
 
