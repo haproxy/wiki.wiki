@@ -45,7 +45,7 @@ Generate your acme account from the acme user
     [Mon Apr 24 01:28:14 PM UTC 2023] ACCOUNT_THUMBPRINT='lCufto4sDRTHdmWL0EugFywGV54hBCuTTXvwifi65R4'
 
 
-Write the thumbprint somether which will be useful to configure HAProxy.
+Write the thumbprint somewhere, it will be used to configure HAProxy.
 
 ## Configure HAProxy
 
