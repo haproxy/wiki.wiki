@@ -6,10 +6,10 @@ This procedure was written for ubuntu 22.04, but you can easily adapt it for oth
 
 Please install the packages available on http://haproxy.debian.net, this way you will have an up to date version of HAProxy with the latest fixes.
 
-    # sudo apt-get install --no-install-recommends software-properties-common
-    # sudo add-apt-repository ppa:vbernat/haproxy-2.6
-    # sudo apt-get install haproxy=2.6.\*
-    # sudo apt-get install socat
+    root@ubuntu:~# sudo apt-get install --no-install-recommends software-properties-common
+    root@ubuntu:~# sudo add-apt-repository ppa:vbernat/haproxy-2.6
+    root@ubuntu:~# sudo apt-get install haproxy=2.6.\*
+    root@ubuntu:~# sudo apt-get install socat
 
 
 ## acme.sh installation
@@ -18,18 +18,18 @@ Unfortunately acme.sh is not available as a package but its installation is easy
 
 Create the acme user:
 
-    # adduser --system --disabled-password --disabled-login --home /var/lib/acme --quiet --force-badname --group acme
-    # adduser acme haproxy
-    # mkdir /usr/local/share/acme.sh/
+    root@ubuntu:~# adduser --system --disabled-password --disabled-login --home /var/lib/acme --quiet --force-badname --group acme
+    root@ubuntu:~# adduser acme haproxy
+    root@ubuntu:~# mkdir /usr/local/share/acme.sh/
 
 
 Install acme.sh in /usr/local/:
 
-    # git clone https://github.com/acmesh-official/acme.sh.git
-    # cd ./acme.sh
-    # ./acme.sh --install --no-cron --no-profile --home /usr/local/share/acme.sh
-    # ln -s /usr/local/share/acme.sh/acme.sh /usr/local/bin/
-    # chmod 755 /usr/local/share/acme.sh/
+    root@ubuntu:~# git clone https://github.com/acmesh-official/acme.sh.git
+    root@ubuntu:~# cd ./acme.sh
+    root@ubuntu:~# ./acme.sh --install --no-cron --no-profile --home /usr/local/share/acme.sh
+    root@ubuntu:~# ln -s /usr/local/share/acme.sh/acme.sh /usr/local/bin/
+    root@ubuntu:~# chmod 755 /usr/local/share/acme.sh/
 
 Then install the deploy script fork which is able to update certificates without restart haproxy, and without root access
 
