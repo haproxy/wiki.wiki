@@ -33,7 +33,7 @@ Install acme.sh in /usr/local/:
 
 Then install the deploy script fork which is able to update certificates without restart haproxy, and without root access
 
-    # curl https://raw.githubusercontent.com/wlallemand/acme.sh-haproxy/haproxy-hot-update/deploy/haproxy.sh > /usr/local/share/acme.sh/deploy/haproxy.sh
+    # curl https://raw.githubusercontent.com/haproxy/haproxy/master/admin/acme.sh/haproxy.sh > /usr/local/share/acme.sh/deploy/haproxy.sh
 
 
 ## Generate your ACME account
