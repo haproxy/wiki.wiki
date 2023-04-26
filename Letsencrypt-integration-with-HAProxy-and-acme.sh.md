@@ -143,7 +143,7 @@ It is recommended to use the crontab of the `acme` user or a [systemd timer](htt
 
 Inspired from https://github.com/acmesh-official/acme.sh/wiki/Using-systemd-units-instead-of-cron
 
-Create a new systemd service in /etc/systemd/system/aceme_letsencrypt.service:
+Create a new systemd service in `/etc/systemd/system/acme_letsencrypt.service`:
 
     [Unit]
     Description=Renew Let's Encrypt certificates using acme.sh
