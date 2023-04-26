@@ -20,6 +20,8 @@ Create the acme user:
 
     # adduser --system --disabled-password --disabled-login --home /var/lib/acme --quiet --force-badname --group acme
     # adduser acme haproxy
+    # mkdir /usr/local/share/acme.sh/
+
 
 Install acme.sh in /usr/local/:
 
@@ -27,6 +29,7 @@ Install acme.sh in /usr/local/:
     # cd ./acme.sh
     # ./acme.sh --install --no-cron --no-profile --home /usr/local/share/acme.sh
     # ln -s /usr/local/share/acme.sh/acme.sh /usr/local/bin/
+    # chmod 755 /usr/local/share/acme.sh/
 
 Then install the deploy script fork which is able to update certificates without restart haproxy, and without root access
 
