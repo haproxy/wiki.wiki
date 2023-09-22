@@ -1,5 +1,3 @@
-# SSL Libraries Support Status
-
 HAProxy was built with support with multiple SSL libraries in mind, even if all the work started on OpenSSL. Over time a lot of features were added based on features available in OpenSSL and certain features were implemented "the OpenSSL way". When the [Heartbleed attack](https://en.wikipedia.org/wiki/Heartbleed) happened in 2014, some forks [started to appear](https://en.wikipedia.org/wiki/OpenSSL#Forks) with significant divergence from the original project. Some features were dropped and others added in these libaries. By then most of the features selection in HAProxy was solely OpenSSL version-based so there were a few difficult years during which support for such forks was sometimes a bit chaotic. Since HAProxy 2.7 due to more important API differences, the features are essentially conditioned on a per-library basis so it has become much more portable, but with functional differences between implementations. However the API is stilll extremely OpenSSL-centric since it's what each library provides and there's no point reimplementing all sample-fetch functions for a single exotic library.
 
 # Supported libraries
