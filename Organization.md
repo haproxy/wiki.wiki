@@ -96,7 +96,7 @@ There are fundamental differences between a contributor, a maintainer and a comm
 The current list of committers is:
   - Willy Tarreau <w@1wt.eu>
   - Christopher Faulet <cfaulet@haproxy.com>
-  - William Lallemand <wlallemand@haproxy.org>
+  - William Lallemand <wlallemand@haproxy.com>
   - Olivier Houchard <cognet@ci0.org>
   - Cyril Bonté <cyril.bonte@free.fr>
   - Amaury Denoyelle <adenoyelle@haproxy.com>
