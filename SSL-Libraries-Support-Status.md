@@ -35,7 +35,7 @@ as OpenSSL is. We don't recommend that third parties depend upon it. Doing so is
 likely to be frustrating because there are no guarantees of API or ABI stability.
 ```
 
-As such, BoringSSL doesn't provide stable releases and is not practically usable for production unless you're willing to take the risk to have to adapt HAProxy when updating the library. The main reason for supporting it recently has been that BoringSSL was the first library to bring the QUIC API support (which then spread to all other libs except OpenSSL). It is difficult to say what BoringSSL does not support because the library evolves constantly, however it obviously supports QUIC. This library may be interesting for developers trying bleeding edge TLS features but is not recommended for production.
+As such, BoringSSL doesn't provide stable releases and is not practically usable for production unless you're willing to take the risk to have to adapt HAProxy when updating the library. The main reason for supporting it recently has been that BoringSSL was the first library to bring the QUIC API support (which then spread to all other libs except OpenSSL). It is difficult to say what BoringSSL does not support because the library evolves constantly, however it obviously supports QUIC. This library may be interesting for developers trying bleeding edge TLS features but is not recommended for production. 
 
 ## LibreSSL
 
@@ -53,7 +53,7 @@ WolfSSL is a completely separate project, led by the WolfSSL team. It does not i
 * the method to chose between an RSA and ECDSA certificate for the same name is different from OpenSSL and mixing them at the moment may yield undefined results.
 * error codes differ from OpenSSL and are one reason why some HAProxy's regtests fail, but this is not a problem on either side, it's just that expecting one code when getting another will cause trouble. It means that those who would apply post-processing on their logs need to be aware of this. HAProxy now provides a function to emit a symbolic error name instead of the code for known errors, that greatly simplifies this.
 
-Aside this for configurations that do not rely on any such advanced features, the library is doing its job. It is still evolving fast and is regularly adopted by popular Linux distributions such as Debian/Ubuntu. The HAProxy and WolfSSL teams have invested a lot of time on improving this support because there is good hope for a true long-term alternative here. And last but not least, this library builds very fast (a few seconds) so there's no fear experimenting with various options. Please have a look at [the INSTALL file](https://github.com/haproxy/haproxy/blob/master/INSTALL) in HAProxy to get the complete build instructions.
+Aside this for configurations that do not rely on any such advanced features, the library is doing its job. It is still evolving fast and is regularly adopted by popular Linux distributions such as Debian/Ubuntu. The HAProxy and WolfSSL teams have invested a lot of time on improving this support because there is good hope for a true long-term alternative here. And last but not least, this library builds very fast (a few seconds) so there's no fear experimenting with various options. Please have a look at [the INSTALL file](https://github.com/haproxy/haproxy/blob/master/INSTALL) in HAProxy to get the complete build instructions. Support is **experimental** for now, it is recommended to use the git version for now since the latest 5.6.3 has some bugs.
 
 ## AWS-LC
 
