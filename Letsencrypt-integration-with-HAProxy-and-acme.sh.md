@@ -107,7 +107,7 @@ Run the command as the acme user:
 ## Certificate deployment
 
 Once the certificate is generated you can deploy it in the certs directory and to haproxy without reload it, with the stats socket.
-You must set the `DEPLOY_HAPROXY_STATS_SOCKET` and `DEPLOY_HAPROXY_PEM_PATH` with the rights value corresponding to the path of the haproxy socket and the directory which will store the certificates. Be careful not to add any trailing slash in `DEPLOY_HAPROXY_PEM_PATH` as it won't be able to match the haproxy configuration.
+You must set the `DEPLOY_HAPROXY_STATS_SOCKET` and `DEPLOY_HAPROXY_PEM_PATH` with the rights value corresponding to the path of the haproxy socket and the directory which will store the certificates. It is also possible to use the 'DEPLOY_HAPROXY_MASTER_CLI' to use the master CLI instead of a stats socket. Be careful not to add any trailing slash in `DEPLOY_HAPROXY_PEM_PATH` as it won't be able to match the haproxy configuration.
 
     root@ubuntu:~# sudo -u acme -s
     acme@ubuntu:~$ DEPLOY_HAPROXY_HOT_UPDATE=yes DEPLOY_HAPROXY_STATS_SOCKET=UNIX:/var/run/haproxy/admin.sock DEPLOY_HAPROXY_PEM_PATH=/etc/haproxy/certs acme.sh --deploy -d domain1.com --deploy-hook haproxy
