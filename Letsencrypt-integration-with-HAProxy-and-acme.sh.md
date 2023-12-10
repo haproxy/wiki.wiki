@@ -110,11 +110,11 @@ Once the certificate is generated you can deploy it in the certs directory and t
 You must set the `DEPLOY_HAPROXY_STATS_SOCKET` and `DEPLOY_HAPROXY_PEM_PATH` with the rights value corresponding to the path of the haproxy socket and the directory which will store the certificates. It is also possible to use the 'DEPLOY_HAPROXY_MASTER_CLI' to use the master CLI instead of a stats socket. Be careful not to add any trailing slash in `DEPLOY_HAPROXY_PEM_PATH` as it won't be able to match the haproxy configuration.
 
     root@ubuntu:~# sudo -u acme -s
-    acme@ubuntu:~$ DEPLOY_HAPROXY_HOT_UPDATE=yes DEPLOY_HAPROXY_MASTER_CLI=UNIX:/var/run/haproxy-master.sock DEPLOY_HAPROXY_PEM_PATH=/etc/haproxy/certs acme.sh --deploy -d domain1.com --deploy-hook haproxy
+    acme@ubuntu:~$ DEPLOY_HAPROXY_HOT_UPDATE=yes DEPLOY_HAPROXY_STATS_SOCKET=UNIX:/var/run/haproxy/admin.sock DEPLOY_HAPROXY_PEM_PATH=/etc/haproxy/certs acme.sh --deploy -d domain1.com --deploy-hook haproxy
     [Mon Apr 24 02:17:31 PM UTC 2023] The domain 'domain1.com' seems to have a ECC cert already, lets use ecc cert.
     [Mon Apr 24 02:17:31 PM UTC 2023] Deploying PEM file
     [Mon Apr 24 02:17:31 PM UTC 2023] Moving new certificate into place
-    [Mon Apr 24 02:17:31 PM UTC 2023] Creating new certificate '/etc/haproxy/certs/domain1.com.pem' over HAProxy master CLI.
+    [Mon Apr 24 02:17:31 PM UTC 2023] Creating new certificate '/etc/haproxy/certs/domain1.com.pem' over HAProxy stats socket.
     [Mon Apr 24 02:17:31 PM UTC 2023] Success
 
 This command will deploy the certificate to /etc/haproxy/certs and inject the certificate over haproxy stats socket.
