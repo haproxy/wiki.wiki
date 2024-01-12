@@ -49,7 +49,7 @@ WolfSSL is a completely separate project, led by the WolfSSL team. It does not i
 * some OCSP issues have been spotted (yet to be qualified)
 * there seems to be some (not well qualified yet) issues when using server certificates and client certificates
 * the `generate-certificate` action does not work
-* the way the SNI callback used to select the certificate does not work like the OpenSSL one, which can lead to issues when falling back to the default certificate. This is being worked on.
+* ~~the way the SNI callback used to select the certificate does not work like the OpenSSL one, which can lead to issues when falling back to the default certificate.~~ (This was fixed with WolfSSL 5.6.6 + HAProxy 3.0)
 * the method to chose between an RSA and ECDSA certificate for the same name is different from OpenSSL and mixing them at the moment may yield undefined results.
 * error codes differ from OpenSSL and are one reason why some HAProxy's regtests fail, but this is not a problem on either side, it's just that expecting one code when getting another will cause trouble. It means that those who would apply post-processing on their logs need to be aware of this. HAProxy now provides a function to emit a symbolic error name instead of the code for known errors, that greatly simplifies this.
 
