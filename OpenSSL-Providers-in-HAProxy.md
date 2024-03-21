@@ -143,6 +143,10 @@ The curl call should be successful and you should receive an html status message
 Once you have a usable PEM certificate (which contains the private key and certificate), you can use it in an HAProxy frontend and handshakes should work. No provider-specific option needs to be added to frontend and backend configuration lines, the proper use of the loaded provider will be completely managed by OpenSSL.
 
 ## PKCS11 provider
+Updates:
+- a recent commit of pkcs11-provider is required that can load PKCS #11 private keys
+  by PEM file, i.e., the `crt ...` option of the HAProxy configuration DSL
+
 
 [pkcs11-provider](https://github.com/latchset/pkcs11-provider) is a PKCS#11 provider for OpenSSL 3. It replaces 
 [pkcs11 engine](https://github.com/OpenSC/libp11) as ENGINE is deprecated. The provider is usually installed in the `.../ossl-modules/` directory of OpenSSL's build time `--prefix` (note: same filename as pkcs11 engine, but different folder). Like TPM2, this is a middleware provider that requires an actual PKCS#11 provider from the HSM vendor.
@@ -151,7 +155,7 @@ PKCS#11 providers that pkcs11-provider can use include:
 - Yubikey: `/usr/lib64/pkcs11/ykcs11.so`
 - Thales Luna: `/usr/lib/libCryptoki2_64.so`
 
-The naming scheme for keys is the [PKCS #11 URI - RFC7512](https://www.rfc-editor.org/rfc/rfc7512.html). It is  sufficient to include just enough params to locate a unique key. E.g.
+The native naming scheme for keys is the [PKCS #11 URI - RFC7512](https://www.rfc-editor.org/rfc/rfc7512.html). It is  sufficient to include just enough params to locate a unique key. E.g.
 - `pkcs11:token=NSS%20Certificate%20DB;id=%01%02%03%04;type=private`
 - `pkcs11:token=NSS%20Certificate%20DB;object=cert-private-key;type=private`
 
@@ -160,5 +164,17 @@ Tips:
 - include the `type=private` param
 - don't use whitespace in labels
 - the PKCS #11 attribute `CKA_LABEL` is `object=...` *NOT* `label=...`
+
+Since HAProxy loads private keys from PEM files, e.g. inside of `mycert.crt` / `mycert.crt.key`,
+and not PKCS #11 URIs, the key reference must be stored in a specially formatted PEM stanza.
+This PEM stanza is merely a container for the PKCS #11 URI and doesn't contain any keying material.
+This is similar to the PEM label of `TSS2 PRIVATE KEY` of TPM2. A private key reference in PEM:
+
+```
+-----BEGIN PKCS#11 PROVIDER URI-----
+MF0aGVBLQ1MjMTEgUHJvdmlkZXIgVVJJIHYxLjAMQHBrY3MxMTp0b2tlbj1OU1Ml
+MjBDZXJ0ZmlpY2F0ZSUyMERCO2lkPSUwMSUwMiUwMyUwNDt0eXBlPXByaXZhdGU=
+-----END PKCS#11 PROVIDER URI-----
+```
 
 Coming soon..
