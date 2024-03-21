@@ -151,4 +151,14 @@ PKCS#11 providers that pkcs11-provider can use include:
 - Yubikey: `/usr/lib64/pkcs11/ykcs11.so`
 - Thales Luna: `/usr/lib/libCryptoki2_64.so`
 
+The naming scheme for keys is the [PKCS #11 URI - RFC7512](https://www.rfc-editor.org/rfc/rfc7512.html). It is  sufficient to include just enough params to locate a unique key. E.g.
+- `pkcs11:token=NSS%20Certificate%20DB;id=%01%02%03%04;type=private`
+- `pkcs11:token=NSS%20Certificate%20DB;label=cert-private-key;type=private`
+
+Tips:
+- whitespace in token names are percent-encoded; `id` is always percent-encoded
+- include the `type=private` param
+- don't use whitespace in labels
+- the PKCS #11 attribute `CKA_LABEL` is `object=...` *NOT* `label=...`
+
 Coming soon..
