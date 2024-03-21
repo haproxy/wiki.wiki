@@ -141,3 +141,8 @@ curl --cacert testcert.pem --insecure https://localhost:4443/
 The curl call should be successful and you should receive an html status message including information about the ciphers used and various session parameters (because of the -www option).
 
 Once you have a usable PEM certificate (which contains the private key and certificate), you can use it in an HAProxy frontend and handshakes should work. No provider-specific option needs to be added to frontend and backend configuration lines, the proper use of the loaded provider will be completely managed by OpenSSL.
+
+## PKCS11 provider
+
+Coming soon..
+
