@@ -144,5 +144,5 @@ Once you have a usable PEM certificate (which contains the private key and certi
 
 ## PKCS11 provider
 
-Coming soon..
-
+[pkcs11-provider](https://github.com/latchset/pkcs11-provider) is a PKCS#11 provider for OpenSSL 3. It replaces 
+[pkcs11 engine](https://github.com/OpenSC/libp11) as ENGINE is deprecated. The provider is usually installed a `/usr/lib64/ossl-modules/pkcs11.so` (note: same filename as pkcs11 engine, but different folder).
