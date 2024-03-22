@@ -185,7 +185,7 @@ The contents of this PEM object is a string containing the PKCS #11 URI:
 ```
 
 The current implementation of this feature requires that this be the **first object**
-in the PEM file, either the only PEM object in `mycert.crt.key` / `mycert.key`), or the first
+in the PEM file: either the single PEM object file `mycert.crt.key` / `mycert.key`, or the first
 object in the multi-object file `mycert.crt`.
 
 A tool to create such PEM files can be found in this [gist](https://gist.github.com/space88man/22ef88c506fc84ae5f333ee7268e0e14).
