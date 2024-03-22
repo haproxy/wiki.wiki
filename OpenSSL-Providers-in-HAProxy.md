@@ -152,7 +152,7 @@ Updates:
 [pkcs11 engine](https://github.com/OpenSC/libp11) as ENGINE is deprecated. The provider is usually installed in the `.../ossl-modules/` directory of OpenSSL's build time `--prefix` (note: same filename as pkcs11 engine, but different folder). Like TPM2, this is a middleware provider that requires an actual PKCS#11 provider from the HSM vendor.
 PKCS#11 providers that pkcs11-provider can use include:
 - NSS softoken: `/usr/lib64/libsoftokn3.so`
-- Yubikey: `/usr/lib64/pkcs11/ykcs11.so`
+- Yubikey: `/usr/lib64/libykcs11.so`
 - Thales Luna: `/usr/lib/libCryptoki2_64.so`
 - remote HSM: `/usr/lib64/pkcs11/p11-kit-client.so`—to access a remote HSM/smartcard exported by
     `p11-kit server`
