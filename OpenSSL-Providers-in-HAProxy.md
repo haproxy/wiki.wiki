@@ -143,7 +143,8 @@ The curl call should be successful and you should receive an html status message
 Once you have a usable PEM certificate (which contains the private key and certificate), you can use it in an HAProxy frontend and handshakes should work. No provider-specific option needs to be added to frontend and backend configuration lines, the proper use of the loaded provider will be completely managed by OpenSSL.
 
 ## PKCS11 provider
-COMING SOON 
+Version history:
+- COMING_SOON.20240321
 
 Updates:
 - a recent commit of pkcs11-provider is required that can load PKCS #11 private keys
