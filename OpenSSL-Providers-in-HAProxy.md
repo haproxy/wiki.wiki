@@ -159,6 +159,7 @@ PKCS#11 providers that pkcs11-provider can use include:
 - remote HSM: `/usr/lib64/pkcs11/p11-kit-client.so`—to access a remote HSM/smartcard exported by
     `p11-kit server`
 
+### Referring to HSM keys: Key Naming
 The native naming scheme for keys is the [PKCS #11 URI - RFC7512](https://www.rfc-editor.org/rfc/rfc7512.html). It is  sufficient to include just enough params to locate a unique key. E.g.
 - `pkcs11:token=NSS%20Certificate%20DB;id=%01%02%03%04;type=private`
 - `pkcs11:token=NSS%20Certificate%20DB;object=cert-private-key;type=private`
