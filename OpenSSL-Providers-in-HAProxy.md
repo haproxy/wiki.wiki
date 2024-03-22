@@ -240,6 +240,25 @@ Private Key Object; RSA
   ID:         7a8f174b4fa07c88faa8a3d8f68319b8944d1555
   Usage:      decrypt, sign, signRecover, unwrap
   Access:     sensitive, always sensitive, extractable
+
+# Using p11-kit we create a softoken configuration
+# the non-standard x-init-reserved parameter
+cat ~/.config/pkcs11/modules/softoken.module
+
+module: /usr/lib64/libsoftokn3.so
+x-init-reserved: configDir='tokens/'
+
+GNUTLS_PIN=12345678 p11tool --login --list-all 'pkcs11:token=NSS%20Certificate%20DB
+
+...lots of output...
+Object 50:
+        URL: pkcs11:model=NSS%203;manufacturer=Mozilla%20Foundation;serial=0000000000000000;token=NSS%20Certificate%20DB;id=%7A%8F%17%4B%4F%A0%7C%88%FA%A8%A3%D8%F6%83%19%B8%94%4D%15%55;object=testCert;type=private
+        Type: Private key (RSA-2048)
+        Label: testCert
+        Flags: CKA_WRAP/UNWRAP; CKA_PRIVATE; CKA_EXTRACTABLE; CKA_SENSITIVE; 
+        ID: 7a:8f:17:4b:4f:a0:7c:88:fa:a8:a3:d8:f6:83:19:b8:94:4d:15:55
+
+
 ```
 
 
