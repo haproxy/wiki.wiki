@@ -154,6 +154,8 @@ PKCS#11 providers that pkcs11-provider can use include:
 - NSS softoken: `/usr/lib64/libsoftokn3.so`
 - Yubikey: `/usr/lib64/pkcs11/ykcs11.so`
 - Thales Luna: `/usr/lib/libCryptoki2_64.so`
+- remote HSM: `/usr/lib64/pkcs11/p11-kit-client.so`—to access a remote HSM/smartcard exported by
+    `p11-kit server`
 
 The native naming scheme for keys is the [PKCS #11 URI - RFC7512](https://www.rfc-editor.org/rfc/rfc7512.html). It is  sufficient to include just enough params to locate a unique key. E.g.
 - `pkcs11:token=NSS%20Certificate%20DB;id=%01%02%03%04;type=private`
