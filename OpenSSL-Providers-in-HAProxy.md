@@ -152,7 +152,7 @@ Updates:
 
 ### Introduction
 [pkcs11-provider](https://github.com/latchset/pkcs11-provider) is a PKCS#11 provider for OpenSSL 3. It replaces 
-[pkcs11 engine](https://github.com/OpenSC/libp11) as ENGINE is deprecated. The provider is usually installed in the `.../ossl-modules/` directory of OpenSSL's build time `--prefix` (note: same filename as pkcs11 engine, but different folder). Like TPM2, this is a middleware provider that requires an actual PKCS#11 provider from the HSM vendor.
+[pkcs11 engine](https://github.com/OpenSC/libp11) as ENGINE is deprecated. The provider is usually installed as `.../ossl-modules/pkcs11.so` in the sub-folder of OpenSSL's build time `--prefix` (note: same filename as pkcs11 engine, but different folder). Like TPM2, this is a middleware provider that requires an actual PKCS#11 provider from the HSM vendor.
 PKCS#11 providers that pkcs11-provider can use include:
 - NSS softoken: `/usr/lib64/libsoftokn3.so`
 - Yubikey: `/usr/lib64/libykcs11.so`
