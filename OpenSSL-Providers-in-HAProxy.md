@@ -177,5 +177,8 @@ MF0aGVBLQ1MjMTEgUHJvdmlkZXIgVVJJIHYxLjAMQHBrY3MxMTp0b2tlbj1OU1Ml
 MjBDZXJ0ZmlpY2F0ZSUyMERCO2lkPSUwMSUwMiUwMyUwNDt0eXBlPXByaXZhdGU=
 -----END PKCS#11 PROVIDER URI-----
 ```
+The current implementation of this feature requires that this be the **first object**
+in the PEM file, either a single PEM object in, say, `mycert.crt.key`(or `mycert.key`), or the first
+object in the multi-object file `mycert.crt`.
 
 Coming soon..
