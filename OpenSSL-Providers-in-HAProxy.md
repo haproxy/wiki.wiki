@@ -372,3 +372,13 @@ This TLS version forbids renegotiation.
 $ openssl s_client -connect localhost:4433
 
 ```
+
+Now the server cert and key file can be configured in HAProxy
+
+### Known Limitations
+
+* master-worker may not work as PKCS #11 providers
+   don't necessarily work after `fork()`; this requires
+   PKCS #11 v3 HSMs with fork safe interfaces
+* TODO: in a future version(3.1?) of HAProxy it may be possible to defer
+  key loading to the child process to avoid `fork()` issues
