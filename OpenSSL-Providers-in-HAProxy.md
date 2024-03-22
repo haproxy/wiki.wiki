@@ -259,6 +259,23 @@ Object 50:
         Label: testCert
         Flags: CKA_WRAP/UNWRAP; CKA_PRIVATE; CKA_EXTRACTABLE; CKA_SENSITIVE; 
         ID: 7a:8f:17:4b:4f:a0:7c:88:fa:a8:a3:d8:f6:83:19:b8:94:4d:15:55
+
+# if you have an older NSS softoken without the NSS_LIB_PARAMS feature
+# OpenSC pkcs11-tool can reuse this p11-kit configuration: the slot number
+# will be synthesized by p11-kit
+$ pkcs11-tool --module /usr/lib64/libp11-kit.so -T
+Slot 1 (0x12): NSS User Private Key and Certificate Services
+  token label        : NSS Certificate DB
+  token manufacturer : Mozilla Foundation
+
+$ pkcs11-tool --module /usr/lib64/libp11-kit.so --slot 0x12 --pin 12345678 -O
+...output...
+Private Key Object; RSA 
+  label:      testCert
+  ID:         7a8f174b4fa07c88faa8a3d8f68319b8944d1555
+  Usage:      decrypt, sign, signRecover, unwrap
+  Access:     sensitive, always sensitive, extractable
+
 ```
 
 
