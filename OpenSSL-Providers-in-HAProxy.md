@@ -244,13 +244,13 @@ Private Key Object; RSA
   Usage:      decrypt, sign, signRecover, unwrap
   Access:     sensitive, always sensitive, extractable
 
-# Using p11-kit we create a softoken configuration
-# with the non-standard x-init-reserved parameter
-$cat ~/.config/pkcs11/modules/softoken.module
+# Using p11-kit we create a softoken configuration with the 
+# non-standard x-init-reserved parameter pointing to the token directory
+$ cat ~/.config/pkcs11/modules/softoken.module
 module: /usr/lib64/libsoftokn3.so
-x-init-reserved: configDir='tokens/'
+x-init-reserved: configDir=tokens
 
-$ GNUTLS_PIN=12345678 p11tool --login --list-all 'pkcs11:token=NSS%20Certificate%20DB
+$ GNUTLS_PIN=12345678 p11tool --login --list-all 'pkcs11:token=NSS%20Certificate%20DB'
 
 ...lots of output...
 Object 50:
