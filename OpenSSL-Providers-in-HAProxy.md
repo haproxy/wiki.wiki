@@ -310,4 +310,9 @@ scnpJutNhDDye1etOpOQYKeqvZmKgZwd+3y5eZVo2UgsZDpANKd5UnWQFEQUi7ya
 NT8UXOIcYOycyLUCAyWWOS8CtkrAWQL4JBHTE0C22y/CBkmc9d6rY4oVxBqSLhe0
 7dNBb4godQ==
 -----END CERTIFICATE REQUEST-----
+
+# alt: store key name in PEM file
+
+python uri2pem  testCert-key.pem 'pkcs11:model=NSS%203;manufacturer=Mozilla%20Foundation;serial=0000000000000000;token=NSS%20Certificate%20DB;id=%7A%8F%17%4B%4F%A0%7C%88%FA%A8%A3%D8%F6%83%19%B8%94%4D%15%55;object=testCert;type=private' \
+    tee testCert-key.pem
 ```
