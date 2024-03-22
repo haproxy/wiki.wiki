@@ -228,6 +228,12 @@ pkcs11-module-quirks = no-deinit no-operation-state
 activate = 1
 ```
 
+Preparation:
+
+```
+export OPENSSL_CONF=location-to-conf-file-with-snippet
+```
+
 TODO: key generation example
 
 A private key is usually created on the HSM using vendor tools or OSS tools like `pkcs11-tool`
