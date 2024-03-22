@@ -177,6 +177,13 @@ MF0aGVBLQ1MjMTEgUHJvdmlkZXIgVVJJIHYxLjAMQHBrY3MxMTp0b2tlbj1OU1Ml
 MjBDZXJ0ZmlpY2F0ZSUyMERCO2lkPSUwMSUwMiUwMyUwNDt0eXBlPXByaXZhdGU=
 -----END PKCS#11 PROVIDER URI-----
 ```
+This content of this PEM object is a string containing the PKSC #11 URI:
+```
+    0:d=0  hl=2 l=  93 cons: SEQUENCE          
+    2:d=1  hl=2 l=  25 prim: VISIBLESTRING     :PKCS#11 Provider URI v1.0
+   29:d=1  hl=2 l=  64 prim: UTF8STRING        :pkcs11:token=NSS%20Certfiicate%20DB;id=%01%02%03%04;type=private
+```
+
 The current implementation of this feature requires that this be the **first object**
 in the PEM file, either a single PEM object in, say, `mycert.crt.key`(or `mycert.key`), or the first
 object in the multi-object file `mycert.crt`.
