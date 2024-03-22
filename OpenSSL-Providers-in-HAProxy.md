@@ -166,8 +166,8 @@ Tips:
 - the PKCS #11 attribute `CKA_LABEL` is `object=...` *NOT* `label=...`
 
 Since HAProxy loads private keys from PEM files and not PKCS #11 URIs,
-the key name is stored in a special PEM stanza.
-This stanza is merely a container for the PKCS #11 URI and doesn't contain any keying material.
+the key name is stored in a special PEM object with label `PKCS#11 PROVIDER URI`.
+This object is merely a container for the PKCS #11 URI and doesn't contain any keying material.
 This is similar to the PEM label `TSS2 PRIVATE KEY` of TPM2. A private key in PEM for pkcs11-provider
 looks like this:
 
