@@ -194,7 +194,7 @@ A tool to create such PEM stanzas can be found in this gist [uri2pem.py](https:/
 
 ### Actual Execution
 
-We use NSS softoken in the following example
+We use NSS softoken in the following example.
 
 OpenSSL CONF file snippet
 
@@ -228,6 +228,10 @@ A private key is usually created on the HSM using vendor tools or OSS tools like
 or `p11tool`. Ensure the PKCS #11 part is working - that you can login to the token and view the key.
 
 ```
+# NSS softoken needs to know where the directory containing
+# cert9.db, key4.db is located.
+# The environment variable NSS_LIB_PARAMS applies to newer versions of softoken >= 3.96,
+# otherwise you will get the system token location
 NSS_LIB_PARAMS=configDir=tokens pkcs11-tool --module /usr/lib64/libsoftokn3.so --pin 12345678 --slot 0x2 -O
 
 ...output...
