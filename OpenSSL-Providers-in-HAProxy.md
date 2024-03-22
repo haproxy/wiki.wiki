@@ -192,4 +192,39 @@ object in the multi-object file `mycert.crt`.
 
 A tool to create such PEM stanzas can be found in this gist [uri2pem.py](https://gist.github.com/space88man/22ef88c506fc84ae5f333ee7268e0e14) (requires asn1crypto to be installed).
 
-Coming soon..
+### Actual Execution
+
+We use NSS softoken in the following example
+
+OpenSSL CONF file snippet
+
+```
+[openssl_init]
+providers = provider_sect
+
+[provider_sect]
+default = default_sect
+pkcs11 = pkcs11_sect
+base = base_sect
+
+[base_sect]
+activate = 1
+
+[default_sect]
+activate = 1
+
+[pkcs11_sect]
+module = /usr/lib4/ossl-modules/pkcs11.so
+pkcs11-module-path = /usr/lib64/libsoftokn3.so
+## non-standard argument needed for NSS softoken
+pkcs11-module-init-args = configDir=/openssl/softoken/tokens
+pkcs11-module-token-pin = /openssl/softoken/pinfile.txt
+pkcs11-module-encode-provider-uri-to-pem = true
+pkcs11-module-quirks = no-deinit no-operation-state
+activate = 1
+```
+
+
+
+A private key is usually created on the HSM using vendor tools or OSS tools like `pkcs11-tool`
+or `p11tool`. Assume we have a private key with `CKA_LABEL` testCert, then a CSR can be created
