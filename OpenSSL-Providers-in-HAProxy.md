@@ -165,8 +165,8 @@ Tips:
 - don't use whitespace in labels
 - the PKCS #11 attribute `CKA_LABEL` is `object=...` *NOT* `label=...`
 
-Since HAProxy loads private keys from PEM files, e.g. inside of `mycert.crt` / `mycert.crt.key`,
-and not PKCS #11 URIs, the key name is stored in a special PEM stanza.
+Since HAProxy loads private keys from PEM files and not PKCS #11 URIs,
+the key name is stored in a special PEM stanza.
 This stanza is merely a container for the PKCS #11 URI and doesn't contain any keying material.
 This is similar to the PEM label `TSS2 PRIVATE KEY` of TPM2. A private key in PEM for pkcs11-provider
 looks like this:
@@ -177,7 +177,7 @@ MF0aGVBLQ1MjMTEgUHJvdmlkZXIgVVJJIHYxLjAMQHBrY3MxMTp0b2tlbj1OU1Ml
 MjBDZXJ0ZmlpY2F0ZSUyMERCO2lkPSUwMSUwMiUwMyUwNDt0eXBlPXByaXZhdGU=
 -----END PKCS#11 PROVIDER URI-----
 ```
-This content of this PEM object is a string containing the PKSC #11 URI:
+The contents of this PEM object is a string containing the PKCS #11 URI:
 ```
     0:d=0  hl=2 l=  93 cons: SEQUENCE          
     2:d=1  hl=2 l=  25 prim: VISIBLESTRING     :PKCS#11 Provider URI v1.0
@@ -185,7 +185,7 @@ This content of this PEM object is a string containing the PKSC #11 URI:
 ```
 
 The current implementation of this feature requires that this be the **first object**
-in the PEM file, either a single PEM object in, say, `mycert.crt.key`(or `mycert.key`), or the first
+in the PEM file, either the only PEM object in `mycert.crt.key` / `mycert.key`), or the first
 object in the multi-object file `mycert.crt`.
 
 Coming soon..
