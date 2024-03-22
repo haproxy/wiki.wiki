@@ -143,6 +143,8 @@ The curl call should be successful and you should receive an html status message
 Once you have a usable PEM certificate (which contains the private key and certificate), you can use it in an HAProxy frontend and handshakes should work. No provider-specific option needs to be added to frontend and backend configuration lines, the proper use of the loaded provider will be completely managed by OpenSSL.
 
 ## PKCS11 provider
+COMING SOON 
+
 Updates:
 - a recent commit of pkcs11-provider is required that can load PKCS #11 private keys
   by PEM file, i.e., the `crt ...` option of the HAProxy configuration DSL
@@ -232,7 +234,8 @@ or `p11tool`. Ensure the PKCS #11 part is working - that you can login to the to
 # cert9.db, key4.db is located.
 # The environment variable NSS_LIB_PARAMS applies to newer versions of softoken >= 3.96,
 # otherwise you will get the system token location
-NSS_LIB_PARAMS=configDir=tokens pkcs11-tool --module /usr/lib64/libsoftokn3.so --pin 12345678 --slot 0x2 -O
+$ NSS_LIB_PARAMS=configDir=tokens pkcs11-tool --module /usr/lib64/libsoftokn3.so \
+    --pin 12345678 --slot 0x2 -O
 
 ...output...
 Private Key Object; RSA 
@@ -242,13 +245,12 @@ Private Key Object; RSA
   Access:     sensitive, always sensitive, extractable
 
 # Using p11-kit we create a softoken configuration
-# the non-standard x-init-reserved parameter
-cat ~/.config/pkcs11/modules/softoken.module
-
+# with the non-standard x-init-reserved parameter
+$cat ~/.config/pkcs11/modules/softoken.module
 module: /usr/lib64/libsoftokn3.so
 x-init-reserved: configDir='tokens/'
 
-GNUTLS_PIN=12345678 p11tool --login --list-all 'pkcs11:token=NSS%20Certificate%20DB
+$ GNUTLS_PIN=12345678 p11tool --login --list-all 'pkcs11:token=NSS%20Certificate%20DB
 
 ...lots of output...
 Object 50:
@@ -257,8 +259,6 @@ Object 50:
         Label: testCert
         Flags: CKA_WRAP/UNWRAP; CKA_PRIVATE; CKA_EXTRACTABLE; CKA_SENSITIVE; 
         ID: 7a:8f:17:4b:4f:a0:7c:88:fa:a8:a3:d8:f6:83:19:b8:94:4d:15:55
-
-
 ```
 
 
