@@ -165,7 +165,7 @@ Tips:
 - whitespace in token names are percent-encoded; `id` (a byte string) is always percent-encoded
 - include the `type=private` param
 - don't use whitespace in labels
-- the PKCS #11 attribute `CKA_LABEL` is `object=...` *NOT* `label=...`
+- URI param for the PKCS #11 attribute `CKA_LABEL` is `object=...` *NOT* `label=...`
 
 Since HAProxy loads private keys from PEM files and not PKCS #11 URIs,
 the key name is stored in a special PEM object with label `PKCS#11 PROVIDER URI`.
