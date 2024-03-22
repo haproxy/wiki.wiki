@@ -288,4 +288,26 @@ Private Key Object; RSA
 
 ```
 
-
+Create a CSR for HAProxy cert:
+```
+export OPENSSL_CONF=location-to-CONF-file
+# use of short URI works, as the key and token are unique in this example
+openssl req -new -subj '/O=Example Corp./CN=server.example.com' -key 'pkcs11:object=testCert;type=private'
+-----BEGIN CERTIFICATE REQUEST-----
+MIICozCCAYsCAQAwNTEWMBQGA1UECgwNRXhhbXBsZSBDb3JwLjEbMBkGA1UEAwwS
+c2VydmVyLmV4YW1wbGUuY29tMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKC
+AQEAuHfwZ/6llJwTkXOfN/rIm6SlfW9kRiCjOBf5Rom6GxJDtmegaCaz6IOKf9Xj
+IgkTV67yIo0o1rJ2rbZA9zxm/3VktQimOHgc6+11DZXm/YSBJn6qUvQE4bJTnn6I
+90L5acoSH4scx3qRB6l9BgphB/kEcvC3Iolz8Zpxnt+drX9QboVgbBYNNHiRGTTJ
+404iUO25xMlceKXTBtH+mTmTQnoICJ1V2KO9o4GuUIUutlnphCzYIl3/QWFXn8pW
+Nb8NsypOBU3O47dPBGJiYOb/q3jyTRxxOBoT5DDglIYZzEJFeIiUtj3Qk4Js0r0x
+Aj4UV3JZIrz9+CLoIW+RK6yJrQIDAQABoCkwJwYJKoZIhvcNAQkOMRowGDAJBgNV
+HRMEAjAAMAsGA1UdDwQEAwIF4DANBgkqhkiG9w0BAQsFAAOCAQEAW2LFsfxzoNKY
+y7f+Bkk9xIeZPFN0yqE2cZ0+HSBvZXQcPHeFaTrTqI7fplNi9ecMkY5a668lq0yc
+styVoKIhnF6LMwITVm5R27gk1WhG2gyCqzJ8vlwm34OkWHNF49ok3HYQbOk8/dDF
+scnpJutNhDDye1etOpOQYKeqvZmKgZwd+3y5eZVo2UgsZDpANKd5UnWQFEQUi7ya
++WnRuc7NVxnU5rPaYMPGIbkD2dxfsfS6LfvjJFKiKEsA8b6pv7n8adlMnUiz6hIz
+NT8UXOIcYOycyLUCAyWWOS8CtkrAWQL4JBHTE0C22y/CBkmc9d6rY4oVxBqSLhe0
+7dNBb4godQ==
+-----END CERTIFICATE REQUEST-----
+```
