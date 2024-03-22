@@ -214,17 +214,28 @@ activate = 1
 activate = 1
 
 [pkcs11_sect]
-module = /usr/lib4/ossl-modules/pkcs11.so
+module = /usr/lib64/ossl-modules/pkcs11.so
 pkcs11-module-path = /usr/lib64/libsoftokn3.so
 ## non-standard argument needed for NSS softoken
-pkcs11-module-init-args = configDir=/openssl/softoken/tokens
-pkcs11-module-token-pin = /openssl/softoken/pinfile.txt
+pkcs11-module-init-args = configDir=/home/openssl/softoken/tokens
+pkcs11-module-token-pin = /home/openssl/softoken/pinfile.txt
 pkcs11-module-encode-provider-uri-to-pem = true
 pkcs11-module-quirks = no-deinit no-operation-state
 activate = 1
 ```
 
-
-
 A private key is usually created on the HSM using vendor tools or OSS tools like `pkcs11-tool`
-or `p11tool`. Assume we have a private key with `CKA_LABEL` testCert, then a CSR can be created
+or `p11tool`. Ensure the PKCS #11 part is working - that you can login to the token and view the key.
+
+```
+NSS_LIB_PARAMS=configDir=tokens pkcs11-tool --module /usr/lib64/libsoftokn3.so --pin 12345678 --slot 0x2 -O
+
+...output...
+Private Key Object; RSA 
+  label:      testCert
+  ID:         7a8f174b4fa07c88faa8a3d8f68319b8944d1555
+  Usage:      decrypt, sign, signRecover, unwrap
+  Access:     sensitive, always sensitive, extractable
+```
+
+
