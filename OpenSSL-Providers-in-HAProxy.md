@@ -313,6 +313,14 @@ NT8UXOIcYOycyLUCAyWWOS8CtkrAWQL4JBHTE0C22y/CBkmc9d6rY4oVxBqSLhe0
 
 # alt: store key name in PEM file
 
-python uri2pem  testCert-key.pem 'pkcs11:model=NSS%203;manufacturer=Mozilla%20Foundation;serial=0000000000000000;token=NSS%20Certificate%20DB;id=%7A%8F%17%4B%4F%A0%7C%88%FA%A8%A3%D8%F6%83%19%B8%94%4D%15%55;object=testCert;type=private' \
-    tee testCert-key.pem
+python uri2pem \
+'pkcs11:model=NSS%203;manufacturer=Mozilla%20Foundation;serial=0000000000000000;token=NSS%20Certificate%20DB;id=%7A%8F%17%4B%4F%A0%7C%88%FA%A8%A3%D8%F6%83%19%B8%94%4D%15%55;object=testCert;type=private' \
+   | tee testCert-key.pem
+-----BEGIN PKCS#11 PROVIDER URI-----
+MIHmGhlQS0NTIzExIFByb3ZpZGVyIFVSSSB2MS4wDIHIcGtjczExOm1vZGVsPU5T
+UyUyMDM7bWFudWZhY3R1cmVyPU1vemlsbGElMjBGb3VuZGF0aW9uO3NlcmlhbD0w
+MDAwMDAwMDAwMDAwMDAwO3Rva2VuPU5TUyUyMENlcnRpZmljYXRlJTIwREI7aWQ9
+JTdBJThGJTE3JTRCJTRGJUEwJTdDJTg4JUZBJUE4JUEzJUQ4JUY2JTgzJTE5JUI4
+JTk0JTREJTE1JTU1O29iamVjdD10ZXN0Q2VydDt0eXBlPXByaXZhdGU=
+-----END PKCS#11 PROVIDER URI-----
 ```
