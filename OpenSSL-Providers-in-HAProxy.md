@@ -228,6 +228,8 @@ pkcs11-module-quirks = no-deinit no-operation-state
 activate = 1
 ```
 
+TODO: key generation example
+
 A private key is usually created on the HSM using vendor tools or OSS tools like `pkcs11-tool`
 or `p11tool`. Ensure the PKCS #11 part is working - that you can login to the token and view the key.
 
@@ -236,7 +238,7 @@ or `p11tool`. Ensure the PKCS #11 part is working - that you can login to the to
 # cert9.db, key4.db is located.
 # The environment variable NSS_LIB_PARAMS applies to newer versions of softoken >= 3.96,
 # otherwise you will get the system token location
-$ NSS_LIB_PARAMS=configDir=tokens pkcs11-tool --module /usr/lib64/libsoftokn3.so \
+$ NSS_LIB_PARAMS=configDir=/home/openssl/softoken/tokens pkcs11-tool --module /usr/lib64/libsoftokn3.so \
     --pin 12345678 --slot 0x2 -O
 
 ...output...
@@ -250,7 +252,7 @@ Private Key Object; RSA
 # non-standard x-init-reserved parameter pointing to the token directory
 $ cat ~/.config/pkcs11/modules/softoken.module
 module: /usr/lib64/libsoftokn3.so
-x-init-reserved: configDir=tokens
+x-init-reserved: configDir=/home/openssl/softoken/tokens
 
 $ GNUTLS_PIN=12345678 p11tool --login --list-all 'pkcs11:token=NSS%20Certificate%20DB'
 
