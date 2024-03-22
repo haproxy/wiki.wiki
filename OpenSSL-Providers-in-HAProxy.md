@@ -162,7 +162,7 @@ The native naming scheme for keys is the [PKCS #11 URI - RFC7512](https://www.rf
 - `pkcs11:token=NSS%20Certificate%20DB;object=cert-private-key;type=private`
 
 Tips:
-- whitespace in token names are percent-encoded; `id` is always percent-encoded
+- whitespace in token names are percent-encoded; `id` (a byte string) is always percent-encoded
 - include the `type=private` param
 - don't use whitespace in labels
 - the PKCS #11 attribute `CKA_LABEL` is `object=...` *NOT* `label=...`
