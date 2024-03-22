@@ -190,6 +190,6 @@ The current implementation of this feature requires that this be the **first obj
 in the PEM file: either the single PEM object file `mycert.crt.key` / `mycert.key`, or the first
 object in the multi-object file `mycert.crt`.
 
-A tool to create such PEM files can be found in this [gist](https://gist.github.com/space88man/22ef88c506fc84ae5f333ee7268e0e14).
+A tool to create such PEM stanzas can be found in this gist [uri2pem](https://gist.github.com/space88man/22ef88c506fc84ae5f333ee7268e0e14) (requires asn1crypto to be installed).
 
 Coming soon..
