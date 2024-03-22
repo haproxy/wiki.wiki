@@ -345,7 +345,7 @@ NT8UXOIcYOycyLUCAyWWOS8CtkrAWQL4JBHTE0C22y/CBkmc9d6rY4oVxBqSLhe0
 -----END CERTIFICATE REQUEST-----
 ```
 
-Use your CA to sign and create the certificate with cert chain: `server-cert.cert`.
+Use your CA to sign and create the certificate with cert chain: `server-cert.crt`.
 Test with OpenSSL s_server
 
 ```
