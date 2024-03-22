@@ -144,7 +144,8 @@ Once you have a usable PEM certificate (which contains the private key and certi
 
 ## PKCS11 Provider
 Version history:
-- COMING_SOON.20240321
+- 1.0-20240322
+- ~~COMING_SOON.20240321~~
 
 Updates:
 - a recent commit of pkcs11-provider is required that can load PKCS #11 private keys
