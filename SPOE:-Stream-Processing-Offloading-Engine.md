@@ -47,11 +47,12 @@ Languages with a SPOE library:
 | .Net | [haproxytech/haproxy-spoa-dotnet](https://github.com/haproxytech/haproxy-spoa-dotnet) | beta |
 | .Net | [inulogic/HAProxy.StreamProcessingOffload.AgentFramework](https://github.com/inulogic/HAProxy.StreamProcessingOffload.AgentFramework) | 1.0.1 |
 | C | [haproxy/spoa-example](https://github.com/haproxy/spoa-example) | beta |
-| Golang | [criteo/haproxy-spoe-go](https://github.com/criteo/haproxy-spoe-go) | 1.0.6 |
+| Golang | [criteo/haproxy-spoe-go](https://github.com/criteo/haproxy-spoe-go) | unmaintained |
+| Golang | [go-spop/spoe](https://github.com/go-spop/spoe) (fork of criteo's) |  |
 | Golang | [negasus/haproxy-spoe-go](https://github.com/negasus/haproxy-spoe-go) | 1.0.3 |
 | Lua | [haproxy/spoa-server](https://github.com/haproxy/spoa-server) | beta |
 | Python | [haproxy/spoa-server](https://github.com/haproxy/spoa-server) | beta |
-
+| Rust | [vkill/haproxy-spoa-example](https://github.com/vkill/haproxy-spoa-example/) |   |
 
 # Available SPOE Agents for HAProxy
 
