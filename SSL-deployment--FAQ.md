@@ -54,7 +54,7 @@ This is Openssl getting an HTTP clear request on an HTTPS bind.
 
     SSL handshake failure (error:142090EA:SSL routines:tls_early_post_process_client_hello:callback failed)
     
-This error happens when the OpenSSL ClienHello callback failed, usually this is because it didn't found a certificate that matches the ServerName provide by the client.
+This error happens when the OpenSSL ClienHello callback failed, usually this is because it didn't found a certificate that matches the ServerName provided by the client.
 
 
 
