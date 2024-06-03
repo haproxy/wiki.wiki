@@ -1,6 +1,6 @@
 acme.sh integrates smoothly with HAProxy, one is able to start an haproxy configuration without any certificate, generate certificates with acme.sh and populate HAProxy with them. This will run acme.sh as non-root.
 
-:warning: **This tutorial uses a script which was not merged into acme.sh, if you have any issues, please report on the Pull Request https://github.com/acmesh-official/acme.sh/pull/4581** :warning:
+~~This tutorial uses a script which was not merged into acme.sh, if you have any issues, please report on the Pull Request https://github.com/acmesh-official/acme.sh/pull/4581~~
 
 
 This procedure was written for ubuntu 22.04, but you can easily adapt it for other OSes.
@@ -33,11 +33,6 @@ Install acme.sh in /usr/local/:
     root@ubuntu:~# ./acme.sh --install --no-cron --no-profile --home /usr/local/share/acme.sh
     root@ubuntu:~# ln -s /usr/local/share/acme.sh/acme.sh /usr/local/bin/
     root@ubuntu:~# chmod 755 /usr/local/share/acme.sh/
-
-Then install the deploy script fork which is able to update certificates without restart haproxy, and without root access
-
-    # curl https://raw.githubusercontent.com/haproxy/haproxy/master/admin/acme.sh/haproxy.sh > /usr/local/share/acme.sh/deploy/haproxy.sh
-
 
 ## Generate your ACME account
 
