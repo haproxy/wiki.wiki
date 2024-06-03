@@ -44,7 +44,7 @@ Note:
 
 TLS versions below TLSv1.2 are disabled by default since HAProxy **2.2**, to re-enable them, you need to use the [ssl-min-ver](http://docs.haproxy.org/2.2/configuration.html#ssl-min-ver%20(Bind%20options)) in either the bind line or on the `ssl-default-bind-options` keyword of the global section.
 
-####  http request
+####  Http request
 
     SSL handshake failure (error:1408F09C:SSL routines:ssl3_get_record:http request)
 
