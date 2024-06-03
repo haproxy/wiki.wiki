@@ -14,7 +14,7 @@ The "SSL handshake failure" error in your HAProxy logs is a common error that ca
 
 HAProxy provides multiple tools to debug this issue:
 
-Starting with HAProxy **2.5** an [error-log-format](http://docs.haproxy.org/2.5/configuration.html#8.2.5) can be used, this can help you debug the handshake. The `%[ssl_fc_err]` contains the OpenSSL error code and `%[ssl_fc_err_str]` contains the associated string.
+Starting with HAProxy **2.5** an [error-log-format](http://docs.haproxy.org/2.5/configuration.html#8.2.5) can be used, this can help you debug the handshake. The `%[ssl_fc_err]` fetch contains the OpenSSL error code and `%[ssl_fc_err_str]` contains the associated string.
 
 Starting with HAProxy **2.8**, the "SSL hanshake failure" error is followed by the OpenSSL error string, example:
 
