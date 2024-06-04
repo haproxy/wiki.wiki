@@ -55,7 +55,7 @@ $ openssl s_client -connect foo.bar.com:443 -servername foo.bar.com -cipher 'ECD
 
 ### Notes about testssl.sh and other tools
 
-Some tools like testssl.sh could report that only ECDSA is available on the server. For example:
+Some tools like testssl.sh could report that only ECDSA is available on the server, which is wrong. For example:
 
 ```
 $ testssl -E foo.bar.com:443
@@ -81,7 +81,7 @@ However this is not the case, it only returns this result because HAProxy replie
 
 ### Testing the ciphers
 
-Testing the usable ciphers can be achieve by iterating on a `openssl s_client -ciphers` command.
+Testing the usable ciphers can be achieved by iterating on a `openssl s_client -ciphers` command.
 For example:
 
 supported-ciphers.sh:
@@ -132,6 +132,8 @@ TLSv1.2 AES128-SHA256
 SSLv3 AES256-SHA
 SSLv3 AES128-SHA
 ```
+You can see that the list of ciphers is correct there.
+
 
 ## Common errors
 
