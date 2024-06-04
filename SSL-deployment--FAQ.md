@@ -3,7 +3,7 @@
 ## Common errors
 
 TLS is difficult to configure, before debugging, you must ensure that your configuration is doing what you need and what you want to support. 
-Please use one of these tools:
+Please use of these tools:
 
 - [Qualys SSL Server test](https://www.ssllabs.com/ssltest) 
 - [testssl](https://testssl.sh/)
