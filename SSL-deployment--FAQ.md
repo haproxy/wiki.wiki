@@ -7,6 +7,7 @@ Please use one of these tools:
 
 - [Qualys SSL Server test](https://www.ssllabs.com/ssltest) 
 - [testssl](https://testssl.sh/)
+- [openssl s_client](https://www.openssl.org/docs/manmaster/man1/openssl-s_client.html)
 
 ### SSL handshake failure
 
