@@ -24,19 +24,6 @@ At this point, **OpenSSL 3.x is basically only usable for personal sites**. User
 
 QuicTLS is simply what OpenSSL ought to have become, i.e. the small set of QUIC patches from BoringSSL applied on top of OpenSSL. QuicTLS follows the exact same versions as OpenSSL and advertises itselfs as "openssl+quic". Since it's a volunteer's effort, it cannot do more than support the supported versions of OpenSSL. Thus since version 3.x it's perfect for small sites which only need QUIC support on top of OpenSSL, but it suffers from the exact same performance issues as OpenSSL. It's unknown if the patches apply on top of the supported Linux distro forks of OpenSSL 1.1.1 since these ones are usually early and might miss many bug fixes. As such, some previous users of QUIC on 1.1.1 might be left without an easy solution now, or may have to enable the QUIC compatibility layer in HAProxy and stick to 1.1.1 as supported by their vendor.
 
-## BoringSSL
-
-Quoting the project itself:
-
-```
-BoringSSL is a fork of OpenSSL that is designed to meet Google's needs.
-Although BoringSSL is an open source project, it is not intended for general use,
-as OpenSSL is. We don't recommend that third parties depend upon it. Doing so is
-likely to be frustrating because there are no guarantees of API or ABI stability.
-```
-
-As such, BoringSSL doesn't provide stable releases and is not practically usable for production unless you're willing to take the risk to have to adapt HAProxy when updating the library. The main reason for supporting it recently has been that BoringSSL was the first library to bring the QUIC API support (which then spread to all other libs except OpenSSL). It is difficult to say what BoringSSL does not support because the library evolves constantly, however it obviously supports QUIC. This library may be interesting for developers trying bleeding edge TLS features but is not recommended for production. 
-
 ## LibreSSL
 
 LibreSSL is the fork made by OpenBSD from OpenSSL. Just like BoringSSL it dropped a lot of old unmaintained code and lacks certain features. It tends to be more stable over time than BoringSSL as it emits versions that are supported for a bit more than one year. It also supports the BoringSSL QUIC API since version 3.6. It does not support OpenSSL engines. Just like with BoringSSL, it's difficult to assess what is supported and what is not, so before using it, tests are required (including performance tests since certain machine-specific optimizations were apparently also removed). Certain internal API parts look like the BoringSSL version rather than the OpenSSL version, so certain features may be limited on both, or be supported by both. It's worth noting that lately the interest for this library from Linux distros seems to have started to fade away.
@@ -67,6 +54,5 @@ Based on this, it becomes quite difficult to figure what library to choose. We'l
 * if you'd like to **fully support QUIC** and benefit from 0-RTT on a **small deployment**, check if **LibreSSL** is packaged by your operating system vendor. If it it, it might be a solution.
 * if you **don't need performance** but **need QUIC** and LibreSSL is not packaged by your operating system vendor, you should probably use **QuicTLS**. It's based on OpenSSL so it inherits its functional coverage and its performance problems, but adds QUIC on top of it. You'll just have to rebuild it yourself after each and every announce of new OpenSSL version.
 * if you **need performance**, you **don't need QUIC**, and are willing to build your own SSL packages, and do not want to invest much time on the SSL library maintenance, **AWS-LC** might be for you. It provides periodic releases and should offer the same functional coverage as OpenSSL.
-* if you **need performance and QUIC**, are interested in living on the bleeding edge, are always running on the **latest haproxy development** version and are OK with risking to face some **occasional build breakage**, and to wait for an haproxy update to work around it, you could use **BoringSSL**. It has about the same functional coverage as OpenSSL.
 * if you **need strong performance**, prefer to stick to a **stable haproxy** version, are willing to invest time to **finely tune an SSL stack** to get the most of your systems, and you do not use funky features, then you should very likely give **wolfSSL** a try (and please make sure to always use their most recent version as the project is catching up quickly with missing features).
 * if you need the performance of 1.1.1 with its full features and with QUIC, and have a lot of time to invest on this, then there might also be the option of maintaining your own package based on the updated 1.1.1 security fixes from your distro and adding the QuicTLS patches on top of it.
