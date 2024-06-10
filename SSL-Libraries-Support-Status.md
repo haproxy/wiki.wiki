@@ -4,7 +4,7 @@ HAProxy was built with support with multiple SSL libraries in mind, even if all 
 
 (please note that information mentioned here concerns the development version, and to some extents the previous ones when it's mentioned that they are also compatible).
 
-The list of SSL/TLS libraries which are known to build and generally work with current versions of HAProxy is: OpenSSL, QuicTLS, BoringSSL, LibreSSL, AWS-LC, WolfSSL.
+The list of SSL/TLS libraries which are known to build and generally work with current versions of HAProxy is: OpenSSL, QuicTLS, LibreSSL, AWS-LC, WolfSSL.
 
 ## OpenSSL
 
