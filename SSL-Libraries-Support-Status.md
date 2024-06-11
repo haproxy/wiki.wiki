@@ -1,5 +1,21 @@
 HAProxy was built with support with multiple SSL libraries in mind, even if all the work started on OpenSSL. Over time a lot of features were added based on features available in OpenSSL and certain features were implemented "the OpenSSL way". When the [Heartbleed attack](https://en.wikipedia.org/wiki/Heartbleed) happened in 2014, some forks [started to appear](https://en.wikipedia.org/wiki/OpenSSL#Forks) with significant divergence from the original project. Some features were dropped and others added in these libaries. By then most of the features selection in HAProxy was solely OpenSSL version-based so there were a few difficult years during which support for such forks was sometimes a bit chaotic. Since HAProxy 2.7 due to more important API differences, the features are essentially conditioned on a per-library basis so it has become much more portable, but with functional differences between implementations. However the API is still extremely OpenSSL-centric since it's what each library provides and there's no point reimplementing all sample-fetch functions for a single exotic library.
 
+# TL;DR
+
+
+| Library    | Version       | Status  |
+|------------|---------------|---------|
+| OpenSSL    | 1.0.2         | EOL, but still usable with HAProxy 3.0. Features are limited. |
+| OpenSSL    | 1.1.1         | EOL still maintained in not that old LTS distributions (ubuntu 20.04, debian 11, ...), most features are there. QUIC can be used with USE_QUIC_OPENSSL_COMPAT, does not support 0rtt with QUIC. Performances are good and library is stable. |
+| OpenSSL    | 3.x           | Supported, performance are really bad but can still be usable for low-traffic setup. most features are there. QUIC can be used with USE_QUIC_OPENSSL_COMPAT, does not support 0rtt with QUIC. |
+| BoringSSL | Git            | Not supported anymore, this was useful during QUIC development but we stopped supporting it since the library does not have a LTS cycle nor a stable API |
+| quicTLS   | 1.1.1          | EOL. Not maintained anymore, last version had some CVEs since its release. For those that really want it, the patched can be applied on top of the openssl from an ubuntu.  All features are there. QUIC is usable and supports 0rtt. Performances are good and library is stable. |
+| WolfSSL   | >= 5.6.6       | Experimental, supported but better experience with the latest WolfSSL and HAProxy versions. Lot of things are not working or are buggy. QUIC is supported. Perfomances are good |
+| LibreSSL  | >= 3.6          | Supported, limited set of features. QUIC is supported, 0-RTT is not supported at all. SNI selection with RSA+ECDSA setup might not work. Performance are not a priority when using it, it's better for small deployment |
+| AWS-LC    |                 | Supported since HAProxy 2.9, most features are there but SNI selection with RSA+ECDSA setup might not work. QUIC is available. Performance are good. |
+
+
+
 # Supported libraries
 
 (please note that information mentioned here concerns the development version, and to some extents the previous ones when it's mentioned that they are also compatible).
