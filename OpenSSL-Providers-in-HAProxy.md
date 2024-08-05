@@ -383,3 +383,83 @@ Now the server cert and key file can be configured in HAProxy
    PKCS #11 v3 HSMs with fork safe interfaces
 * TODO: in a future version(3.1?) of HAProxy it may be possible to defer
   key loading to the child process to avoid `fork()` issues
+
+## oqsprovider - Open Quantum Safe provider
+
+The oqsprovider is a provider for OpenSSL 3.x which enables quantum-safe cryptography. It provides new Signature and KEM algorithms implemented in liboqs. 
+
+### Installing the provider
+
+libqos:
+
+```
+mkdir ~/oqs/ && cd ~/oqs/
+git clone -b main https://github.com/open-quantum-safe/liboqs.git
+cd liboqs
+mkdir build && cd build
+cmake -GNinja .. -DCMAKE_INSTALL_PREFIX=./oqs 
+ninja
+ninja install
+```
+
+oqs-provider:
+```
+git clone -b main https://github.com/open-quantum-safe/oqs-provider/
+export liboqs_DIR=~/oqs/liboqs/build/oqs/
+mkdir build && cd build
+cmake ..
+ninja
+sudo ninja install
+
+[0/1] Install the project...
+-- Install configuration: ""
+-- Installing: /usr/lib/x86_64-linux-gnu/ossl-modules/oqsprovider.so
+[...]
+```
+
+Testing the openssl command:
+
+```
+openssl list -signature-algorithms -provider oqsprovider
+  dilithium2 @ oqsprovider
+  p256_dilithium2 @ oqsprovider
+  rsa3072_dilithium2 @ oqsprovider
+  dilithium3 @ oqsprovider
+[...]
+```
+
+HAProxy configuration:
+
+```
+global
+	ssl-provider oqsprovider
+
+defaults
+	log stderr local0 debug
+        timeout client 5s
+        timeout server 5s
+        timeout connect 1s
+        mode http
+
+listen encrypt
+	option httpslog
+        bind 0.0.0.0:8443 ssl crt kikyo.pem.rsa curves p384_frodo976shake:p256_frodo640shake:kyber768
+	http-request return status 200 content-type text/plain string "Ok"
+
+listen decrypt
+	bind 0.0.0.0:8080
+	server srv1 0.0.0.0:8443 ssl verify none curves p384_frodo976shake:p256_frodo640shake:kyber768
+
+
+frontend stats
+        bind :8181
+        stats uri /
+```
+
+
+
+
+
+
+
+
