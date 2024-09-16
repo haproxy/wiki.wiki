@@ -100,6 +100,8 @@ The current list of committers is:
   - Olivier Houchard <cognet@ci0.org>
   - Cyril Bonté <cyril.bonte@free.fr>
   - Amaury Denoyelle <adenoyelle@haproxy.com>
+  - Frédéric Lécaille <flecaille@haproxy.com>
+  - Aurélien Darragon <adarragon@haproxy.com>
 
 ## Tools and services
 All these best practices involve a large number of efforts that cannot be carried by developers alone, and that will often surpass their skills in certain areas. For this reason, the project relies on a wide number of external tools and services, often proposed by the people managing them based on availability and preferences, sometimes based on generous life-time donations from some companies willing to contribute to the project.
@@ -166,7 +168,7 @@ History has shown that pull requests sent via GitHub almost always are of extrem
 
 #### Stable-bot
 Developers usually do not see time fly, and by regularly postponing a maintenance release to include a fix for the last known bug, they can easily end up not producing a single maintenance release for several weeks, sometimes months. In order to limit the risk of such drift, a reminder is sent once a week on the mailing list prefixed with `stable-bot:`, indicating for each actively maintained branch the list of pending fixes, and an estimate of what ought to be an optimal release date based on the severity of each version's known bugs. This tends to encourage developers to focus a bit more on lagging backports, and users to pressure the developers to create a new release. This bot is developed and operated by its author, who may be contacted to suggest adaptations, or if no stable-bot messages are seen for several weeks on the mailing list:
-  - Daniel Corbett <dcorbett@haproxy.com> (owner, admin, operator)
+  - William Lallemand <wlallemand@haproxy.com> (owner, admin, operator)
 
 #### Nightly snapshots
 Every night, snapshots of the latest version of the currently maintained branches (including the development branch) are produced in the `snapshots` sub-directory of each branch's source (e.g. http://www.haproxy.org/download/2.2/src/snapshot/). These snapshots include a tarball of the latest version of the code, a tarball of all patches since the last released version, and a change log from the last released version. The snapshot generation belongs to the core infrastructure and is operated by the same admins, who need to be contacted if snapshots fail to be produced.
