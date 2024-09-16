@@ -1,0 +1,36 @@
+# Principles
+
+Breaking changes in products that follow protocol evolutions are something unavoidable, even though we're particularly proud to support very old configurations. Thus we try hard not to drop features until there's really no valid justification for keeping them anymore, and they're causing difficulties, either for the users (e.g. confusing setup), or they're not reliable, or they're hindering architectural improvements that are necessary to support new protocols or features. We strive to proceed in a progressive way.
+
+First, we always make sure that a working and supported setup in a non-LTS branch will always work in the next LTS branch. This is in order to guarantee that users of non-LTS can eventually upgrade when the next LTS is available. This means **we don't remove features between a non-LTS and the next LTS branch**.
+
+Second, we know that many users run with the "zero-warning" setting, which consists in refusing to load a configuration producing warnings. As such, we make sure **not to add warnings in LTS versions for supported configurations that would not emit them in the previous non-LTS**.
+
+Third, we want to explain how to change the config before breaking. This means that we'll generally proceed in two steps:
+  - first, introduction of a **deprecation warning** in a **non-LTS** branch, which as much as possible will explain what to do
+  - second, **removal** of the deprecated feature in the **next non-LTS** branch (i.e. at least 1 year later). The warning becomes
+    an error, which as much as possible will make a special case of the removed feature to try to guide users through the
+    replacement.
+
+Whenever possible, deprecation happens long after the replacement feature has been available. This means that it should be safe to use the alternate approach even with older versions. This is something important for a number of users, who may switch between one LTS and the next one depending on desired features, performance or any regressions that might be observed. In such a case, a no-warning configuration that matches two LTS versions is desired and is generally guaranteed by the process above.
+
+Examples:
+  - `grace` keyword: marked as deprecated in 2.3-dev6 (ab0a5192a), removed in 2.5-dev1 (eb77824)
+  - `option http-tunnel`: marked as deprecated in 2.1-dev2 (73e8ede), removed in 2.5-dev1 (d2f2537d1b)
+  - `reqdel`, `reqrep` etc: longer and more complicated:
+     - http-request del-header rules were added in 1.5-dev23 (2014)
+     - older `reqdel`/`reqrep` etc rules were deprecated in 2.0-dev4 (2019, by then there was no zero-warning option so we could deprecate on LTS, and these keywords had almost disappeared anyway)
+     - they were finally removed in 2.1-dev2 with a message explaining what keyword to search for each existing keyword.
+
+For these reasons, it is very important that the deprecation date is not missed, otherwise it can postpone the removal by one extra year. Often, features deprecation are discussed on the mailing list (also to seek alternatives), and once decided, it may happen that they're forgotten. If you happen to notice such a situation, please report it to the person(s) proposing this before the current version's release.
+
+Some of the past and planned deprecations / removals are listed below. This list should be kept up to date.
+
+# Changes
+- **support for same instance names in frontends and backends**
+  - **summary**: since the introduction of frontends and backends in HAProxy 1.2, as a convenience to encourage users to split `listen` instances in two parts, it has been supported to have the same name for a frontend and a backend. Nowadays this is becoming a real problem. Tools consuming statistics cannot reliably use the proxy name for example. Logs are unclear regarding the backend name (is it the frontend before the switch or the backend after?). Also, stick-tables can be declared in both, increasing the confusion and corner cases. Configuration validation is not easy.
+  - **discussion**: https://www.mail-archive.com/haproxy@formilux.org/msg45185.html
+  - **planned deprecation:** 3.1
+  - **planned removal**: 3.3
+  - **optional**: if possible, detect this condition in 3.0 and report it as a diag warning to limit such new setups.
+  - **status**: planned for deprecation
