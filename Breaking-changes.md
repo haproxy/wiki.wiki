@@ -27,10 +27,19 @@ For these reasons, it is very important that the deprecation date is not missed,
 Some of the past and planned deprecations / removals are listed below. This list should be kept up to date.
 
 # Changes
+Below we'll classify changes as "Planned" for those not yet marked deprecated in any version, "Pending" for those marked deprecated in at least one version but not yet removed in any version, and "Completed" for those removed in at least one version. Versions might not necessarily match reality if a change was postponed.
+
+## Planned
 - **support for same instance names in frontends and backends**
   - **summary**: since the introduction of frontends and backends in HAProxy 1.2, as a convenience to encourage users to split `listen` instances in two parts, it has been supported to have the same name for a frontend and a backend. Nowadays this is becoming a real problem. Tools consuming statistics cannot reliably use the proxy name for example. Logs are unclear regarding the backend name (is it the frontend before the switch or the backend after?). Also, stick-tables can be declared in both, increasing the confusion and corner cases. Configuration validation is not easy.
   - **discussion**: https://www.mail-archive.com/haproxy@formilux.org/msg45185.html
   - **planned deprecation:** 3.1
   - **planned removal**: 3.3
   - **optional**: if possible, detect this condition in 3.0 and report it as a diag warning to limit such new setups.
-  - **status**: planned for deprecation
+  - **status**: Planned
+
+## Pending
+- none
+
+## Completed
+- none
