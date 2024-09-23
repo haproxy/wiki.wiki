@@ -30,11 +30,7 @@ Some of the past and planned deprecations / removals are listed below. This list
 Below we'll classify changes as "Planned" for those not yet marked deprecated in any version, "Pending" for those marked deprecated in at least one version but not yet removed in any version, and "Completed" for those removed in at least one version. Versions might not necessarily match reality if a change was postponed.
 
 ## Planned
-- **support for native mailers**
-  - **summary**: the mailers subsystem is convenient to send alerts about servers going down. However, over time it has become clear that there's a desire for quite a bit of customization from users (which is understandable), and the current approach (which is a hack on top of TCP checks) doesn't permit this. A new, 100% compatible and extensible implementation written in Lua (examples/lua/mailers.lua) was merged into 2.8 and can easily be copied, modified, adapted to include more information (e.g. server states, counters, date/time, whatever) or to support multiple addresses, and it still parses the mailers section correctly. It should be the preferred usage for the long term. The legacy mailers feature was [announced in 2.8.0 for deprecation in 2.9 and removal in 3.1](https://www.mail-archive.com/haproxy@formilux.org/msg43600.html) thought that deadline was missed, but it must be deprecated in 3.1.
-  - **planned deprecation**: 3.1
-  - **planned removal**: 3.3
-  - **status**: Planned
+- none
 
 
 ## Pending
@@ -52,6 +48,12 @@ Below we'll classify changes as "Planned" for those not yet marked deprecated in
   - **planned deprecation**: 3.1
   - **planned removal**: 3.3
   - **optional**: if possible, detect this condition in 3.0 and report it as a diag warning to limit such new setups.
+  - **status**: Pending
+
+- **support for native mailers**
+  - **summary**: the mailers subsystem is convenient to send alerts about servers going down. However, over time it has become clear that there's a desire for quite a bit of customization from users (which is understandable), and the current approach (which is a hack on top of TCP checks) doesn't permit this. A new, 100% compatible and extensible implementation written in Lua (examples/lua/mailers.lua) was merged into 2.8 and can easily be copied, modified, adapted to include more information (e.g. server states, counters, date/time, whatever) or to support multiple addresses, and it still parses the mailers section correctly. It should be the preferred usage for the long term. The legacy mailers feature was [announced in 2.8.0 for deprecation in 2.9 and removal in 3.1](https://www.mail-archive.com/haproxy@formilux.org/msg43600.html) thought that deadline was missed, but it must be deprecated in 3.1.
+  - **planned deprecation**: 3.1
+  - **planned removal**: 3.3
   - **status**: Pending
 
 ## Completed
