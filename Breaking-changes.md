@@ -30,8 +30,11 @@ Some of the past and planned deprecations / removals are listed below. This list
 Below we'll classify changes as "Planned" for those not yet marked deprecated in any version, "Pending" for those marked deprecated in at least one version but not yet removed in any version, and "Completed" for those removed in at least one version. Versions might not necessarily match reality if a change was postponed.
 
 ## Planned
-- none
-
+- **support for the OpenTracing filter**
+  - **summary**: as reported [in this issue](https://github.com/haproxy/haproxy/issues/1640) the OpenTracing code is no longer supported and it is becoming increasingly difficult for end users to build the filter relying on it. The current filter's maintainer [mentioned here](https://github.com/haproxy/haproxy/issues/2782#issuecomment-2493576327) that work has already started on a replacement filter based on OpenTelemetry which is apparently perceived as the natural replacement solution, with a probable inclusion in HAProxy 3.2. As such the plan is to deprecate the current OT filter in 3.3 (where it will only emit a warning), and remove it in 3.5. This should offer enough time to complete the current work, covering for the risk of a bit of time shift, while still offering a warning-less config till 2030 (3.2 EOL) and an effective end of life in 2031 (3.4 EOL).
+  - **planned deprecation**: 3.3
+  - **planned removal**: 3.5
+  - **status**: Planned
 
 ## Pending
 - **support for same instance names in frontends and backends**
