@@ -49,7 +49,7 @@ Languages with a SPOE library:
 | C | [haproxy/spoa-example](https://github.com/haproxy/spoa-example) | beta |
 | Golang | [criteo/haproxy-spoe-go](https://github.com/criteo/haproxy-spoe-go) | unmaintained |
 | Golang | [go-spop/spoe](https://github.com/go-spop/spoe) (fork of criteo's) |  |
-| Golang | [negasus/haproxy-spoe-go](https://github.com/negasus/haproxy-spoe-go) | 1.0.3 |
+| Golang | [negasus/haproxy-spoe-go](https://github.com/negasus/haproxy-spoe-go) | 1.0.5 |
 | Lua | [haproxy/spoa-server](https://github.com/haproxy/spoa-server) | beta |
 | Python | [haproxy/spoa-server](https://github.com/haproxy/spoa-server) | beta |
 | Rust | [vkill/haproxy-spoa-example](https://github.com/vkill/haproxy-spoa-example/) |   |
