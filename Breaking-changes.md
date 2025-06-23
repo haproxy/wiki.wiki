@@ -37,22 +37,6 @@ Below we'll classify changes as "Planned" for those not yet marked deprecated in
   - **status**: Planned
 
 ## Pending
-- **support for same instance names in frontends and backends**
-  - **summary**: since the introduction of frontends and backends in HAProxy 1.2, as a convenience to encourage users to split `listen` instances in two parts, it has been supported to have the same name for a frontend and a backend. Nowadays this is becoming a real problem. Tools consuming statistics cannot reliably use the proxy name for example. Logs are unclear regarding the backend name (is it the frontend before the switch or the backend after?). Also, stick-tables can be declared in both, increasing the confusion and corner cases. Configuration validation is not easy.
-  - **discussion**: https://www.mail-archive.com/haproxy@formilux.org/msg45185.html
-  - **planned deprecation**: 3.1
-  - **planned removal**: 3.3
-  - **optional**: if possible, detect this condition in 3.0 and report it as a diag warning to limit such new setups.
-  - **status**: Pending
-
-- **support for duplicate server names**
-  - **summary**: since the beginning, the server names were just informative. We began to enforce their uniqueness for stats only in 1.3 or so, and by then it was decided that we would tolerate duplicate names if numeric IDs would differ. It's about time to get rid of this, it significantly complicates dynamic servers processing and even the boot-time sanity checks. Some config management tools might not understand that, just like stats consumers.
-  - **discussion**: https://www.mail-archive.com/haproxy@formilux.org/msg45185.html
-  - **planned deprecation**: 3.1
-  - **planned removal**: 3.3
-  - **optional**: if possible, detect this condition in 3.0 and report it as a diag warning to limit such new setups.
-  - **status**: Pending
-
 - **support for native mailers**
   - **summary**: the mailers subsystem is convenient to send alerts about servers going down. However, over time it has become clear that there's a desire for quite a bit of customization from users (which is understandable), and the current approach (which is a hack on top of TCP checks) doesn't permit this. A new, 100% compatible and extensible implementation written in Lua (examples/lua/mailers.lua) was merged into 2.8 and can easily be copied, modified, adapted to include more information (e.g. server states, counters, date/time, whatever) or to support multiple addresses, and it still parses the mailers section correctly. It should be the preferred usage for the long term. The legacy mailers feature was [announced in 2.8.0 for deprecation in 2.9 and removal in 3.1](https://www.mail-archive.com/haproxy@formilux.org/msg43600.html) thought that deadline was missed, but it must be deprecated in 3.1.
   - **planned deprecation**: 3.1
@@ -67,4 +51,18 @@ Below we'll classify changes as "Planned" for those not yet marked deprecated in
 
 
 ## Completed
-- none
+- **support for same instance names in frontends and backends**
+  - **summary**: since the introduction of frontends and backends in HAProxy 1.2, as a convenience to encourage users to split `listen` instances in two parts, it has been supported to have the same name for a frontend and a backend. Nowadays this is becoming a real problem. Tools consuming statistics cannot reliably use the proxy name for example. Logs are unclear regarding the backend name (is it the frontend before the switch or the backend after?). Also, stick-tables can be declared in both, increasing the confusion and corner cases. Configuration validation is not easy.
+  - **discussion**: https://www.mail-archive.com/haproxy@formilux.org/msg45185.html
+  - **planned deprecation**: 3.1
+  - **planned removal**: 3.3
+  - **optional**: if possible, detect this condition in 3.0 and report it as a diag warning to limit such new setups.
+  - **status**: Completed
+
+- **support for duplicate server names**
+  - **summary**: since the beginning, the server names were just informative. We began to enforce their uniqueness for stats only in 1.3 or so, and by then it was decided that we would tolerate duplicate names if numeric IDs would differ. It's about time to get rid of this, it significantly complicates dynamic servers processing and even the boot-time sanity checks. Some config management tools might not understand that, just like stats consumers.
+  - **discussion**: https://www.mail-archive.com/haproxy@formilux.org/msg45185.html
+  - **planned deprecation**: 3.1
+  - **planned removal**: 3.3
+  - **optional**: if possible, detect this condition in 3.0 and report it as a diag warning to limit such new setups.
+  - **status**: Completed
