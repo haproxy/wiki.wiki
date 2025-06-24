@@ -37,12 +37,6 @@ Below we'll classify changes as "Planned" for those not yet marked deprecated in
   - **status**: Planned
 
 ## Pending
-- **support for native mailers**
-  - **summary**: the mailers subsystem is convenient to send alerts about servers going down. However, over time it has become clear that there's a desire for quite a bit of customization from users (which is understandable), and the current approach (which is a hack on top of TCP checks) doesn't permit this. A new, 100% compatible and extensible implementation written in Lua (examples/lua/mailers.lua) was merged into 2.8 and can easily be copied, modified, adapted to include more information (e.g. server states, counters, date/time, whatever) or to support multiple addresses, and it still parses the mailers section correctly. It should be the preferred usage for the long term. The legacy mailers feature was [announced in 2.8.0 for deprecation in 2.9 and removal in 3.1](https://www.mail-archive.com/haproxy@formilux.org/msg43600.html) thought that deadline was missed, but it must be deprecated in 3.1.
-  - **planned deprecation**: 3.1
-  - **planned removal**: 3.3
-  - **status**: Pending
-
 - **support for program section**
   - **summary**: the program section is a way to start external programs at the same time as HAProxy. It was designed to be able to start the dataplane API from the master process. However it has a lot of limitations and could never replace a real process manager. With the rework of the master-worker mode in 3.1 it's even less relevant to keep this section. People using the dataplane API migrated to real process managers that are more reliable, and can start the dataplane API before HAProxy. Deprecation of the program section was announced in [3.1-dev12](https://www.mail-archive.com/haproxy@formilux.org/msg45415.html)
   - **planned deprecation**: 3.1
@@ -65,4 +59,10 @@ Below we'll classify changes as "Planned" for those not yet marked deprecated in
   - **planned deprecation**: 3.1
   - **planned removal**: 3.3
   - **optional**: if possible, detect this condition in 3.0 and report it as a diag warning to limit such new setups.
+  - **status**: Completed
+
+- **support for native mailers**
+  - **summary**: the mailers subsystem is convenient to send alerts about servers going down. However, over time it has become clear that there's a desire for quite a bit of customization from users (which is understandable), and the current approach (which is a hack on top of TCP checks) doesn't permit this. A new, 100% compatible and extensible implementation written in Lua (examples/lua/mailers.lua) was merged into 2.8 and can easily be copied, modified, adapted to include more information (e.g. server states, counters, date/time, whatever) or to support multiple addresses, and it still parses the mailers section correctly. It should be the preferred usage for the long term. The legacy mailers feature was [announced in 2.8.0 for deprecation in 2.9 and removal in 3.1](https://www.mail-archive.com/haproxy@formilux.org/msg43600.html) thought that deadline was missed, but it must be deprecated in 3.1.
+  - **planned deprecation**: 3.1
+  - **planned removal**: 3.3
   - **status**: Completed
