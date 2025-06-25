@@ -37,14 +37,16 @@ Below we'll classify changes as "Planned" for those not yet marked deprecated in
   - **status**: Planned
 
 ## Pending
+
+
+## Completed
 - **support for program section**
   - **summary**: the program section is a way to start external programs at the same time as HAProxy. It was designed to be able to start the dataplane API from the master process. However it has a lot of limitations and could never replace a real process manager. With the rework of the master-worker mode in 3.1 it's even less relevant to keep this section. People using the dataplane API migrated to real process managers that are more reliable, and can start the dataplane API before HAProxy. Deprecation of the program section was announced in [3.1-dev12](https://www.mail-archive.com/haproxy@formilux.org/msg45415.html)
   - **planned deprecation**: 3.1
   - **planned removal**: 3.3
-  - **status**: Pending
+  - **status**: Completed
 
 
-## Completed
 - **support for same instance names in frontends and backends**
   - **summary**: since the introduction of frontends and backends in HAProxy 1.2, as a convenience to encourage users to split `listen` instances in two parts, it has been supported to have the same name for a frontend and a backend. Nowadays this is becoming a real problem. Tools consuming statistics cannot reliably use the proxy name for example. Logs are unclear regarding the backend name (is it the frontend before the switch or the backend after?). Also, stick-tables can be declared in both, increasing the confusion and corner cases. Configuration validation is not easy.
   - **discussion**: https://www.mail-archive.com/haproxy@formilux.org/msg45185.html
