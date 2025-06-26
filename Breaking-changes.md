@@ -37,7 +37,17 @@ Below we'll classify changes as "Planned" for those not yet marked deprecated in
   - **status**: Planned
 
 ## Pending
+- **dispatch** directive
+  - **summary**: as discussed [here](https://github.com/orgs/haproxy/discussions/2921), the `dispatch` directive has lived too long and is still hindering some architectural evolutions. It's super limited (no idle conns, no SSL, no checks, no possibility to update it on the fly, no queuing, no dynamic name resolution, no stats) and can simply be replaced with a server. A good hint is to place `server` before the directive, resulting in a server called "dispatch" with the same address. When other servers are already present (e.g. for haproxy-1.0 style cookie persistence), then these servers must have their weight set to zero. Let's deprecate it in 3.3 and remove it in 3.5, offering support till 2031 (3.4 EOL). As of now it will emit a warning unless `expose-deprecated-directives` is set in the global section.
+  - **planned deprecation**: 3.3
+  - **planned removal**: 3.5
+  - **status**: Pending
 
+- **transparent** and **option transparent** directives
+  - **summary**: as discussed [here](https://github.com/orgs/haproxy/discussions/2921), the `option transparent` directive has lived too long and is still hindering some architectural evolutions. It's super limited (no idle conns, no SSL, no checks, no possibility to update it on the fly, no queuing, no dynamic name resolution, no stats) and can simply be replaced with a server with address 0.0.0.0, which will route the request to the original tproxy address. Let's deprecate it in 3.3 and remove it in 3.5, offering support till 2031 (3.4 EOL). As of now it will emit a warning unless `expose-deprecated-directives` is set in the global section.
+  - **planned deprecation**: 3.3
+  - **planned removal**: 3.5
+  - **status**: Pending
 
 ## Completed
 - **support for program section**
