@@ -1,0 +1,18 @@
+# Principles
+
+Contrary to the breaking changes, the changes in default settings cannot emit upfront warnings. Yet they might be noticeable for some users, although others not relying on default settings will not notice them. Among those ones are for example enablement of threads by default in 2.0, ALPN advertising HTTP/2 support in 2.8 or enablement of QUIC pacing by default in 3.2.
+
+There are less rules for changing a default option, but usually we'll avoid them between non-LTS and the following LTS for features that are considered as highly used. Changes in experimental features however can happen anywhere.
+
+# Completed changes
+
+The changes are listed here in reverse chronological order, by version, description and possible impacts.
+
+* 3.3: "random" becomes the default load balancing algorithm.
+When "balance" is not set, now "random" will be used instead of "roundrobin", as it was found to consume less CPU and provide a better distribution in heterogenous server farms. In fact it adapts better to changing conditions (see https://github.com/orgs/haproxy/discussions/3042 for more details). The possible impacts for users is a change in distribution when LB is used to assign new users for long sessions, as well as unpredictable server sequences (impacts regtests). Such specific use cases simply need to explicitly specify "balance roundrobin".
+
+* 3.3: thread-groups enabled by default on Linux.
+Thread groups are now enabled by default on Linux, and the groups are composed by analysing the CPU topology that is exposed under `/sys`. It results in optimal adjustments, but on NUMA systems it may result in doubling (or more) the number of threads, possibly resulting in a higher memory usage. Users with many listeners might observe an increase of file descriptor usage since by default, listeners create one listening socket per thread group.
+
+* 3.2: queues, roundrobin and leastconn are thread-group aware.
+If thread groups are enabled (which is not the case by default), then these mechanisms mark a preference for working in priority with threads of the same group. For roundrobin it means having multiple RR trees (one per group), so dependin on where a request arrives, it might not necessarily use the "next" server if lands on a different thread group than the previous one. For leastconn and queue, other groups are still consulted but less frequently. In practice it is invisible and results in a much CPU contention, but acute observers could possibly prove that there is a slight difference.
