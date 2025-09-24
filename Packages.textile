@@ -24,7 +24,7 @@ These distributions maintain an HAProxy package. Some could be a few versions be
 |  Operating system                      | haproxy version(s) | Maintainer(s)          | package name / links  |
 |:--------------------------------------:|:------------------:|------------------------|:----------------------|
 | Ubuntu 20+                             | all 2.0 to 3.0     | Vincent Bernat, Apollon Oikonomopoulos, Prach Pongpanich <team+haproxy@tracker.debian.org> | https://packages.ubuntu.com/ |
-| Debian 10+                              | all 1.8 to 2.6     | Vincent Bernat, Apollon Oikonomopoulos, Prach Pongpanich <team+haproxy@tracker.debian.org> | https://packages.debian.org/haproxy |
+| Debian 10+                              | all 1.8 to 3.0     | Vincent Bernat, Apollon Oikonomopoulos, Prach Pongpanich <team+haproxy@tracker.debian.org> | https://packages.debian.org/haproxy |
 | Red Hat 7-10                            | 1.5, 1.8, 2.4, 3.0      | Ryan O'Hara <rohara@redhat.com>  | |
 | Fedora                                 | 40 : 2.9 - 41 + 42 : 3.0 | Ryan O'Hara <rohara@redhat.com>  | https://packages.fedoraproject.org/ |
 | SuSE / OpenSuSE                        | 12 sp5 : 1.6 - 16 : 3.1 | Marcus Rückert <darix@web.de>    | |
