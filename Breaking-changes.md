@@ -49,6 +49,12 @@ Below we'll classify changes as "Planned" for those not yet marked deprecated in
   - **planned removal**: 3.5
   - **status**: Pending
 
+- general QUIC configuration reorganization
+  - **summary**: QUIC were first introduced in haproxy 2.5. Since then, it has evolved quite rapidly with new features and performance improvement on each new release. In 3.3, QUIC backend support will be introduced. This was considered an ideal opportunity to review the QUIC tuning configuration. Keywords were renamed with shorter names and to better reflect their purpose and hide unnecessary technical details. This uses a consistent naming with namespace to regroup similar keywords together. Finally, most option are splitted to have individual frontend and backend tuning configuration. Older keywords are marked as deprecated in 3.3 : when used a warning will be displayed on startup with an indication to replace them with the corresponding newer name. Deprecated keywords will be removed on 3.5.
+  - **planned deprecation**: 3.3
+  - **planned removal**: 3.5
+  - **status**: Pending
+
 ## Completed
 - **support for program section**
   - **summary**: the program section is a way to start external programs at the same time as HAProxy. It was designed to be able to start the dataplane API from the master process. However it has a lot of limitations and could never replace a real process manager. With the rework of the master-worker mode in 3.1 it's even less relevant to keep this section. People using the dataplane API migrated to real process managers that are more reliable, and can start the dataplane API before HAProxy. Deprecation of the program section was announced in [3.1-dev12](https://www.mail-archive.com/haproxy@formilux.org/msg45415.html)
