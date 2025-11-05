@@ -55,6 +55,12 @@ Below we'll classify changes as "Planned" for those not yet marked deprecated in
   - **planned removal**: 3.5
   - **status**: Pending
 
+- **master-worker** directive
+  - **summary**: The master-worker directive is often wrongly used in the configuration while the -W or -Ws was already set on the startup line. This deprecates the directive 'master-worker' alone without 'no-exit-on-failure'.
+  - **planned deprecation**: 3.3
+  - **planned removal**: 3.5
+  - **status**: Pending
+
 ## Completed
 - **support for program section**
   - **summary**: the program section is a way to start external programs at the same time as HAProxy. It was designed to be able to start the dataplane API from the master process. However it has a lot of limitations and could never replace a real process manager. With the rework of the master-worker mode in 3.1 it's even less relevant to keep this section. People using the dataplane API migrated to real process managers that are more reliable, and can start the dataplane API before HAProxy. Deprecation of the program section was announced in [3.1-dev12](https://www.mail-archive.com/haproxy@formilux.org/msg45415.html)
