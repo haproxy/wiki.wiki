@@ -45,11 +45,14 @@ By default this will generate RSA2048 certificates, but lot of options can be ch
 
 Second, the frontend must be configured to validate the http-01 challenge and to use the generated certificate:
 
+    crt-store
+        load crt "foo.example.com.pem" acme LE1 domains "example.com,foo.example.com"
+
     frontend in
         bind *:80
         bind *:443 ssl
         http-request return status 200 content-type text/plain lf-string "%[path,field(-1,/)].%[path,field(-1,/),map(virt@acme)]\n" if { path_beg '/.well-known/acme-challenge/' }
-        ssl-f-use crt "foo.example.com.pem" acme letsencrypt domains "example.com,foo.example.com"
+        ssl-f-use crt "foo.example.com.pem"
 
 
 ## Generate a certificate
