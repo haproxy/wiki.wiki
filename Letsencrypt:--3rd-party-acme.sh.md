@@ -1,3 +1,5 @@
+Note that a [native](https://github.com/haproxy/wiki/wiki/Letsencrypt:--native-haproxy) implementation now exists in HAProxy.
+
 acme.sh integrates smoothly with HAProxy, one is able to start an haproxy configuration without any certificate, generate certificates with acme.sh and populate HAProxy with them. This will run acme.sh as non-root.
 
 ~~This tutorial uses a script which was not merged into acme.sh, if you have any issues, please report on the Pull Request https://github.com/acmesh-official/acme.sh/pull/4581~~
