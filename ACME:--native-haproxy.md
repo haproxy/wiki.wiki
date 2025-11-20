@@ -15,11 +15,11 @@ Please install the packages available on http://haproxy.debian.net, this way you
 
 Compared to acme.sh, you don't need an extra step to generate an ACME account, it is done automatically the first time HAProxy is started.
 
-An account key file will be generating using the name of the section. For example a section `acme letsencrypt` will generated a `letsencrypt.account.key` file if it doesn't exist, in the crt-base directory. It is also possible to use an existing account key, or specify the path of the account key with the [`account-key`](https://docs.haproxy.org/dev/configuration.html#account-key) directive.
+An account key file will be generating using the name of the section. For example a section `acme letsencrypt` will generate a `letsencrypt.account.key` file if it doesn't exist, in the crt-base directory. It is also possible to use an existing account key, or specify the path of the account key with the [`account-key`](https://docs.haproxy.org/dev/configuration.html#account-key) directive.
 
 ## Generate a placeholder certificate
 
-When using HAProxy 3.3, this step can be skiped, and a certificate must be declared in a crt-store to start without a file. With HAProxy 3.2, it is not possible to start without a certificate already existing in the disk, so a placeholder certificate must be used.
+When using HAProxy 3.3, this step can be skipped, and a certificate must be declared in a crt-store to start without a file. With HAProxy 3.2, it is not possible to start without a certificate already existing in the disk, so a placeholder certificate must be used.
 
     $ openssl genpkey -algorithm RSA -out example.com.key -pkeyopt rsa_keygen_bits:2048
     $ openssl x509 -new -signkey example.com.key -out example.com.crt -days 0 -subj "/CN=example.com"
