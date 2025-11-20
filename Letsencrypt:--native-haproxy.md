@@ -125,7 +125,6 @@ ExecReload=/usr/sbin/haproxy-dump-certs
 ExecReload=/usr/sbin/haproxy-reload
 KillMode=mixed
 Restart=always
-SuccessExitStatus=143
 Type=notify
 
 [Install]
