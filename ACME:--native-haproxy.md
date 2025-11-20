@@ -25,7 +25,7 @@ When using HAProxy 3.3, this step can be skipped, and a certificate must be decl
     $ openssl x509 -new -signkey example.com.key -out example.com.crt -days 0 -subj "/CN=example.com"
     $ cat example.com.key example.com.crt > example.com.pem
 
-This will generate a key pair with a certificate which is expirated at the generation date.
+This will generate a key pair with a certificate which is expirated at the generation time.
 
 ## Configure HAProxy for http-01
 
