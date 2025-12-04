@@ -13,7 +13,7 @@ These repositories are actively maintained by the community and provide up to da
 | Debian 11+                              | all 2.2 to 3.2     | Vincent Bernat, Apollon Oikonomopoulos, Prach Pongpanich <team+haproxy@tracker.debian.org> | https://haproxy.debian.net/ |
 | Docker (Alpine,Debian,Ubuntu)          | 2.2+             | Dinko Korunic <dinko.korunic@gmail.com>  | https://hub.docker.com/r/haproxytech |
 | RHEL/CentOS 8/9 + QuicTLS / AWS-LC  | 1.8+ | Zenetys https://github.com/zenetys/rpm-haproxy | https://packages.zenetys.com/latest/redhat/ |
-
+| performance packages for Debian/Ubuntu/RHEL| 3.2+             | [HAProxy Technologies](https://www.haproxy.com/)   | https://www.haproxy.com/downloads |
 
 
 ## Official distribution repositories
@@ -34,4 +34,3 @@ These distributions maintain an HAProxy package. Some could be a few versions be
 | OpenWRT                                | 3.1  | Christian Lachner <gladiac@gmail.com>, Thomas Heil <heil@terminal-consulting.de> | |
 | FreeBSD                                | 2.2+             | Dmitry Sivachenko <demon@FreeBSD.org> | |
 | Docker (Alpine,Debian)                 | 2.2+             | The Docker Community   | download:https://hub.docker.com/_/haproxy/  <br/>contrib:https://github.com/docker-library/haproxy/ |
-| performance packages for Debian/Ubuntu/RHEL| 3.2+             | HAProxy Technologies   | https://www.haproxy.com/downloads |
