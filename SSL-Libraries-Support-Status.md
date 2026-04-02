@@ -36,7 +36,9 @@ The frontend side is particularly affected, with 3.0.2 showing ~1/10 of the perf
 
 The **backend side is severely affected by version 3.0** to the point of being totally unusable by certain users since health checks alone can be sufficient to completely saturate the CPU with a few hundreds servers. Adding more CPUs does not work due to the extreme locking in the OpenSSL code which limits the scalability to just a few cores, the rest being spent waiting in locks. Note that 1.1.1 was already far from being a champion regarding locking and scalability but at least it did work.
 
-At this point, **OpenSSL 3.x is basically only usable for personal sites**. Users seeking anything serious performance-wise will need to **stay on version 1.1.1 provided by their vendor** or to recompile one of the alternate libraries below.
+**OpenSSL 3.0 is basically only usable for personal sites**. Users seeking anything serious performance-wise will need to **stay on version 1.1.1 provided by their vendor** or to recompile one of the alternate libraries below.
+
+Newever versions like OpenSSL 3.5 shows better performance but still have less performances than OpenSSL 1.1.1 in some use-cases. All OpenSSL >= 3.0 versions have less performances than AWS-LC.
 
 ## QuicTLS
 
