@@ -14,6 +14,7 @@ These repositories are actively maintained by the community and provide up to da
 | Docker (Alpine,Debian,Ubuntu)          | 2.2+             | Dinko Korunic <dinko.korunic@gmail.com>  | https://hub.docker.com/r/haproxytech |
 | RHEL/CentOS 8/9 + QuicTLS / AWS-LC  | 1.8+ | Zenetys https://github.com/zenetys/rpm-haproxy | https://packages.zenetys.com/latest/redhat/ |
 | performance packages for Debian/Ubuntu/RHEL| 3.2+             | [HAProxy Technologies](https://www.haproxy.com/)   | https://www.haproxy.com/downloads |
+| Debian / Ubuntu                        | master dev version | William Lallemand  https://github.com/wlallemand/haproxy-nightly-build/issues| https://software.opensuse.org/download/package?package=haproxy&project=home%3Awlallemand |
 
 
 ## Official distribution repositories
