@@ -37,18 +37,6 @@ Below we'll classify changes as "Planned" for those not yet marked deprecated in
   - **status**: Planned
 
 ## Pending
-- **dispatch** directive
-  - **summary**: as discussed [here](https://github.com/orgs/haproxy/discussions/2921), the `dispatch` directive has lived too long and is still hindering some architectural evolutions. It's super limited (no idle conns, no SSL, no checks, no possibility to update it on the fly, no queuing, no dynamic name resolution, no stats) and can simply be replaced with a server. A good hint is to place `server` before the directive, resulting in a server called "dispatch" with the same address. When other servers are already present (e.g. for haproxy-1.0 style cookie persistence), then these servers must have their weight set to zero. Let's deprecate it in 3.3 and remove it in 3.5, offering support till 2031 (3.4 EOL). As of now it will emit a warning unless `expose-deprecated-directives` is set in the global section.
-  - **planned deprecation**: 3.3
-  - **planned removal**: 3.5
-  - **status**: Pending
-
-- **transparent** and **option transparent** directives
-  - **summary**: as discussed [here](https://github.com/orgs/haproxy/discussions/2921), the `option transparent` directive has lived too long and is still hindering some architectural evolutions. It's super limited (no idle conns, no SSL, no checks, no possibility to update it on the fly, no queuing, no dynamic name resolution, no stats) and can simply be replaced with a server with address 0.0.0.0, which will route the request to the original tproxy address. Let's deprecate it in 3.3 and remove it in 3.5, offering support till 2031 (3.4 EOL). As of now it will emit a warning unless `expose-deprecated-directives` is set in the global section.
-  - **planned deprecation**: 3.3
-  - **planned removal**: 3.5
-  - **status**: Pending
-
 - general QUIC configuration reorganization
   - **summary**: QUIC was first introduced in haproxy 2.5. Since then, it has evolved quite rapidly with new features and performance improvement on each new release. In 3.3, QUIC backend support will be introduced. This was considered an ideal opportunity to review the QUIC tuning global configuration. Keywords are renamed with shorter names. to better reflect their purpose and hide unnecessary technical details. This uses a consistent naming with namespace to regroup similar keywords together. Finally, most option are splitted to have individual frontend and backend tuning configuration. Older keywords are marked as deprecated in 3.3 : a warning will be displayed if used on startup with an indication to replace them with the corresponding newer name. Deprecated keywords will be removed on 3.5.
   - **planned deprecation**: 3.3
@@ -89,4 +77,16 @@ Below we'll classify changes as "Planned" for those not yet marked deprecated in
   - **summary**: the mailers subsystem is convenient to send alerts about servers going down. However, over time it has become clear that there's a desire for quite a bit of customization from users (which is understandable), and the current approach (which is a hack on top of TCP checks) doesn't permit this. A new, 100% compatible and extensible implementation written in Lua (examples/lua/mailers.lua) was merged into 2.8 and can easily be copied, modified, adapted to include more information (e.g. server states, counters, date/time, whatever) or to support multiple addresses, and it still parses the mailers section correctly. It should be the preferred usage for the long term. The legacy mailers feature was [announced in 2.8.0 for deprecation in 2.9 and removal in 3.1](https://www.mail-archive.com/haproxy@formilux.org/msg43600.html) thought that deadline was missed, but it must be deprecated in 3.1.
   - **planned deprecation**: 3.1
   - **planned removal**: 3.3
+  - **status**: Completed
+
+- **dispatch** directive
+  - **summary**: as discussed [here](https://github.com/orgs/haproxy/discussions/2921), the `dispatch` directive has lived too long and is still hindering some architectural evolutions. It's super limited (no idle conns, no SSL, no checks, no possibility to update it on the fly, no queuing, no dynamic name resolution, no stats) and can simply be replaced with a server. A good hint is to place `server` before the directive, resulting in a server called "dispatch" with the same address. When other servers are already present (e.g. for haproxy-1.0 style cookie persistence), then these servers must have their weight set to zero. Let's deprecate it in 3.3 and remove it in 3.5, offering support till 2031 (3.4 EOL). As of now it will emit a warning unless `expose-deprecated-directives` is set in the global section.
+  - **planned deprecation**: 3.3
+  - **planned removal**: 3.5
+  - **status**: Completed
+
+- **transparent** and **option transparent** directives
+  - **summary**: as discussed [here](https://github.com/orgs/haproxy/discussions/2921), the `option transparent` directive has lived too long and is still hindering some architectural evolutions. It's super limited (no idle conns, no SSL, no checks, no possibility to update it on the fly, no queuing, no dynamic name resolution, no stats) and can simply be replaced with a server with address 0.0.0.0, which will route the request to the original tproxy address. Let's deprecate it in 3.3 and remove it in 3.5, offering support till 2031 (3.4 EOL). As of now it will emit a warning unless `expose-deprecated-directives` is set in the global section.
+  - **planned deprecation**: 3.3
+  - **planned removal**: 3.5
   - **status**: Completed
