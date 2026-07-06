@@ -32,12 +32,6 @@ Below we'll classify changes as "Planned" for those not yet marked deprecated in
 ## Planned
 
 ## Pending
-- general QUIC configuration reorganization
-  - **summary**: QUIC was first introduced in haproxy 2.5. Since then, it has evolved quite rapidly with new features and performance improvement on each new release. In 3.3, QUIC backend support will be introduced. This was considered an ideal opportunity to review the QUIC tuning global configuration. Keywords are renamed with shorter names. to better reflect their purpose and hide unnecessary technical details. This uses a consistent naming with namespace to regroup similar keywords together. Finally, most option are splitted to have individual frontend and backend tuning configuration. Older keywords are marked as deprecated in 3.3 : a warning will be displayed if used on startup with an indication to replace them with the corresponding newer name. Deprecated keywords will be removed on 3.5.
-  - **planned deprecation**: 3.3
-  - **planned removal**: 3.5
-  - **status**: Pending
-
 - **master-worker** directive
   - **summary**: The master-worker directive is often wrongly used in the configuration while the -W or -Ws was already set on the startup line. This deprecates the directive 'master-worker' alone without 'no-exit-on-failure'.
   - **planned deprecation**: 3.3
@@ -88,6 +82,13 @@ Below we'll classify changes as "Planned" for those not yet marked deprecated in
 
 - **support for the OpenTracing filter**
   - **summary**: as reported [in this issue](https://github.com/haproxy/haproxy/issues/1640) the OpenTracing code is no longer supported and it is becoming increasingly difficult for end users to build the filter relying on it. The current filter's maintainer [mentioned here](https://github.com/haproxy/haproxy/issues/2782#issuecomment-2493576327) that work has already started on a replacement filter based on OpenTelemetry which is apparently perceived as the natural replacement solution, with a probable inclusion in HAProxy 3.2. As such the plan is to deprecate the current OT filter in 3.3 (where it will only emit a warning), and remove it in 3.5. This should offer enough time to complete the current work, covering for the risk of a bit of time shift, while still offering a warning-less config till 2030 (3.2 EOL) and an effective end of life in 2031 (3.4 EOL).
+  - **planned deprecation**: 3.3
+  - **planned removal**: 3.5
+  - **status**: Completed
+
+
+- general QUIC configuration reorganization
+  - **summary**: QUIC was first introduced in haproxy 2.5. Since then, it has evolved quite rapidly with new features and performance improvement on each new release. In 3.3, QUIC backend support will be introduced. This was considered an ideal opportunity to review the QUIC tuning global configuration. Keywords are renamed with shorter names. to better reflect their purpose and hide unnecessary technical details. This uses a consistent naming with namespace to regroup similar keywords together. Finally, most option are splitted to have individual frontend and backend tuning configuration. Older keywords are marked as deprecated in 3.3 : a warning will be displayed if used on startup with an indication to replace them with the corresponding newer name. Deprecated keywords will be removed on 3.5.
   - **planned deprecation**: 3.3
   - **planned removal**: 3.5
   - **status**: Completed
