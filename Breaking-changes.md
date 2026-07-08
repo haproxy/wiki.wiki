@@ -32,11 +32,6 @@ Below we'll classify changes as "Planned" for those not yet marked deprecated in
 ## Planned
 
 ## Pending
-- **master-worker** directive
-  - **summary**: The master-worker directive is often wrongly used in the configuration while the -W or -Ws was already set on the startup line. This deprecates the directive 'master-worker' alone without 'no-exit-on-failure'.
-  - **planned deprecation**: 3.3
-  - **planned removal**: 3.5
-  - **status**: Pending
 
 ## Completed
 - **support for program section**
@@ -86,9 +81,14 @@ Below we'll classify changes as "Planned" for those not yet marked deprecated in
   - **planned removal**: 3.5
   - **status**: Completed
 
-
 - general QUIC configuration reorganization
   - **summary**: QUIC was first introduced in haproxy 2.5. Since then, it has evolved quite rapidly with new features and performance improvement on each new release. In 3.3, QUIC backend support will be introduced. This was considered an ideal opportunity to review the QUIC tuning global configuration. Keywords are renamed with shorter names. to better reflect their purpose and hide unnecessary technical details. This uses a consistent naming with namespace to regroup similar keywords together. Finally, most option are splitted to have individual frontend and backend tuning configuration. Older keywords are marked as deprecated in 3.3 : a warning will be displayed if used on startup with an indication to replace them with the corresponding newer name. Deprecated keywords will be removed on 3.5.
   - **planned deprecation**: 3.3
   - **planned removal**: 3.5
   - **status**: Completed
+
+- **master-worker** directive
+  - **summary**: The master-worker directive is often wrongly used in the configuration while the -W or -Ws was already set on the startup line. This deprecates the directive 'master-worker' alone without 'no-exit-on-failure'. From now on, `master-worker no-exit-on-failure` is only valid with -W/-Ws.
+  - **planned deprecation**: 3.3
+  - **planned removal**: 3.5
+  - **status**: Pending
