@@ -91,4 +91,4 @@ Below we'll classify changes as "Planned" for those not yet marked deprecated in
   - **summary**: The master-worker directive is often wrongly used in the configuration while the -W or -Ws was already set on the startup line. This deprecates the directive 'master-worker' alone without 'no-exit-on-failure'. From now on, `master-worker no-exit-on-failure` is only valid with -W/-Ws.
   - **planned deprecation**: 3.3
   - **planned removal**: 3.5
-  - **status**: Pending
+  - **status**: Completed
