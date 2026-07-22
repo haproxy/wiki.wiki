@@ -30,12 +30,13 @@ Some of the past and planned deprecations / removals are listed below. This list
 Below we'll classify changes as "Planned" for those not yet marked deprecated in any version, "Pending" for those marked deprecated in at least one version but not yet removed in any version, and "Completed" for those removed in at least one version. Versions might not necessarily match reality if a change was postponed.
 
 ## Planned
-
-## Pending
 - **support for OpenSSL 1.0.2**
-  -  **summary**: OpenSSL 1.0.2 is a really old version which was released in 2015, it does not support modern protocols like TLS 1.3 and modern ciphers. It is still built in the CI but in practice it only complicates the maintenance of the code. First step would be to remove it from the CI, the next steps would be to remove the code in openssl-compat.h which helps to build for this version.
+  -  **summary**: OpenSSL 1.0.2 is a really old version which was released in 2015, it does not support modern protocols like TLS 1.3 and modern ciphers. It is still built in the CI but in practice it only complicates the maintenance of the code. First step would be to remove it from the CI, the next steps would be to remove the code in openssl-compat.h which helps to build for this version. Probably no need to wait a deprecation and a removal phase.
   - **planned deprecation**: 3.5
   - **planned removal**: 3.5
+
+
+## Pending
 
 ## Completed
 - **support for program section**
