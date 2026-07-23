@@ -8,6 +8,9 @@ There are less rules for changing a default option, but usually we'll avoid them
 
 The changes are listed here in reverse chronological order, by version, description and possible impacts.
 
+* 3.3: Automatic SNI selection for HTTPS connections
+Automatic SNI selection was added and enabled by default for HTTPS outgoing connections, regular ones and health-checks ones. "sni-auto" and "no-sni-auto" server options were added to help to configure this feature for regular connections, And "check-sni-auto" and "no-check-sni-auto" options from health-check connections. When enabled, the Host header value, if found, is used, otherwise the SNI is not set. It is equivalent to set "sni" expression to "req.hdr(host),field(1,:)" on the server line. In some cases, it may interfere with "verifyhost" option because the SNI is now automatically added while it was not set by default on older versions. "verifyhost" option remain unchanged. It is used only if no SNI was defined. To restore the old behavior, "no-sni-auto" options must be set.
+
 * 3.3: "option abortonclose" enabled by default
 This option is now enabled by default in HTTP backends and for SSL listeners. This means that HTTP requests which arrive on a closed connection will be rejected by default and that TLS handshakes coming over a closed connections will no longer lead to expensive computation nor a response. The purpose is to normalize what all users who are aware of the option are already doing. See the discussion on https://github.com/orgs/haproxy/discussions/3146 and on the mailing list (look for abortonclose). This may affect some legacy environments with HTTP/1.0 health checks or monitoring scripts, as well as TLS health checks performed with an immediate shutdown. In this case, adding an explicit "no option abortonclose" in the affected section (or in the defaults section it inherits from) will revert to the old behavior.
 
