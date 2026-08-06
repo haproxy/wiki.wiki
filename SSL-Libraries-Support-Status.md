@@ -5,7 +5,7 @@ HAProxy was built with support with multiple SSL libraries in mind, even if all 
 
 | Library    | Version       | Status  |
 |------------|---------------|---------|
-| OpenSSL    | 1.0.2         | EOL, but still usable with HAProxy 3.0. Features are limited. |
+| OpenSSL    | 1.0.2         | EOL. Not supported anymore since HAProxy 3.4. |
 | OpenSSL    | 1.1.1         | EOL still maintained in not that old LTS distributions (ubuntu 20.04, debian 11, ...), all features are there but PQC. QUIC can be used with USE_QUIC_OPENSSL_COMPAT, does not support 0rtt with QUIC. Performances are good and library is stable. |
 | OpenSSL    | 3.x, 4.x      | Supported, performance are really bad with 3.0, but it's getting better in latest versions. It can still be usable for low-traffic setup. all features are there. QUIC can be used with USE_QUIC_OPENSSL_COMPAT, does not support 0rtt with QUIC. QUIC support is natif since 3.5 without USE_QUIC_OPENSSL_COMPAT |
 | BoringSSL | Git            | Not supported anymore, this was useful during QUIC development but we stopped supporting it since the library does not have a LTS cycle nor a stable API |
