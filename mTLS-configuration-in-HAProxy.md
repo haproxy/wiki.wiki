@@ -181,8 +181,8 @@ certificates itself:
 ```
     acl cert_present ssl_c_used
 
-    http-request set-header X-SSL-Client-DN      %{+Q}[ssl_c_s_dn]      if cert_present
-    http-request set-header X-SSL-Client-CN      %{+Q}[ssl_c_s_dn(CN)]  if cert_present
+    http-request set-header X-SSL-Client-DN      %[ssl_c_s_dn]      if cert_present
+    http-request set-header X-SSL-Client-CN      %[ssl_c_s_dn(CN)]  if cert_present
     http-request set-header X-SSL-Client-SHA1    %[ssl_c_sha1,hex]      if cert_present
     http-request set-header X-SSL-Client-SAN     %[ssl_c_san]           if cert_present
     http-request set-header X-SSL-Client-Verify  %[ssl_c_verify,x509_v_err_str] if cert_present
