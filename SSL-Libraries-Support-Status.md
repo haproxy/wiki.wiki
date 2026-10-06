@@ -12,9 +12,9 @@ HAProxy was built with support with multiple SSL libraries in mind, even if all 
 | quicTLS   | openssl-1.1.1+quic          | EOL. Not maintained anymore, last version had some CVEs since its release. For those that really want it, the patched can be applied on top of the openssl from an ubuntu.  All features are there. QUIC is usable and supports 0rtt. Performances are good and library is stable. |
 | quicTLS   | openssl-3.x+quic         | EOL. Not maintained anymore. The latest openssl+quic branch is the old openssl-3.3.0+quic Performance are really bad but can still be usable for low-traffic setup. Same problems as OpenSSL 3.x.  All features are there. QUIC is available. There's a new hard fork https://github.com/quictls/quictls but not supported for now |
 | quicTLS   |       |  Unsupported. https://github.com/quictls/quictls Fork of OpenSSL 3.3, untested for now|
-| WolfSSL   | >= 5.6.6       | ***Experimental***, supported but better experience with the latest WolfSSL and HAProxy versions. Lot of things are not working or are buggy. QUIC is supported. Perfomances are good |
+| WolfSSL   | >= 5.6.6       | ***Experimental***, supported but better experience with the latest WolfSSL and HAProxy versions. Lot of things are not working or are buggy. QUIC is supported. Perfomances are good. Versions > 5.7.0 unfortunately decreased the compatibility with HAProxy |
 | LibreSSL  | >= 3.6          | Supported, limited set of features. QUIC is supported, 0-RTT is not supported at all. SNI selection with RSA+ECDSA setup might not work. Performance are not a priority when using it, it's better for small deployment |
-| AWS-LC    | >= 1.22.0       | Supported since HAProxy 2.9, most features are there, SNI selection is working with RSA+ECDSA since HAProxy 3.1. QUIC+0RTT is available. Performance are good. |
+| AWS-LC    | >= 1.22.0       | Supported since HAProxy 2.9, most features are there, SNI selection is working with RSA+ECDSA since HAProxy 3.1. QUIC+0RTT is available. Performance are good. LTS branches [4.x](https://github.com/aws/aws-lc/tree/fips-2025-09-12-lts) and [3.x](https://github.com/aws/aws-lc/tree/fips-2024-09-27) are also supported |
 
 
 
