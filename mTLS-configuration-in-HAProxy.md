@@ -120,39 +120,7 @@ Note the `cert_present` (`ssl_c_used`) check on the first rule: with
 config that inspects `ssl_c_verify`, `ssl_c_s_dn`, `ssl_c_san`, etc. under
 `verify optional` should always test `ssl_c_used` first.**
 
-### Ignoring CA expiration and using the client verification result only
 
-`ssl_c_verify` reports a single verification result for the whole chain.
-If part of the CA is expired, it would return an error even if the client
-certificate is okay. It's possible to completely ignore CA expiration and
-only look at the client certificate's own verification result with the
-following configuration.
-
-```
-frontend fe_mtls
-    bind :443 ssl crt common.pem ca-file ca-auth.crt verify optional \
-         ca-ignore-err all crt-ignore-err all \
-         crl-file crl-auth.pem
-
-    http-response add-header X-SSL-Client-Err %[ssl_c_err,x509_v_err_str]
-
-    acl cert_present  ssl_c_used
-    acl cert_expired  ssl_c_err,x509_v_err_str -m str X509_V_ERR_CERT_HAS_EXPIRED
-    acl cert_revoked  ssl_c_err,x509_v_err_str -m str X509_V_ERR_CERT_REVOKED
-    acl cert_ok       ssl_c_err,x509_v_err_str -m str X509_V_OK
-
-    http-request deny status 401 content-type text/html file /etc/haproxy/errors/cert-missing.html unless cert_present
-    http-request deny status 403 content-type text/html file /etc/haproxy/errors/cert-expired.html if cert_expired
-    http-request deny status 403 content-type text/html file /etc/haproxy/errors/cert-revoked.html if cert_revoked
-    http-request deny status 403 content-type text/html file /etc/haproxy/errors/cert-invalid.html unless cert_ok
-```
-
-Only `ssl_c_verify` was swapped for `ssl_c_err` throughout — same ACL names,
-same `http-request deny` rules. Against the same valid/expired/revoked/missing
-certificates, this produces the same `200`/`403`/`403`/`401` outcomes, and the
-`cert_present` (`ssl_c_used`) guard remains just as necessary: a missing
-certificate still leaves `ssl_c_err` at `X509_V_OK`, since there was nothing
-at depth 0 to fail on.
 
 ## Inspecting the client certificate
 
